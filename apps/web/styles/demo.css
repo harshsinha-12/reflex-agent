@@ -8,7 +8,7 @@
 .chips button:hover { color: var(--ink); text-decoration-color: var(--line); }
 .chips button.cue { color: var(--ink); text-decoration-color: var(--orange); }
 .voice { display: flex; flex-direction: column; margin-top: 16px; scroll-margin: 76px 0 12px; }
-.talk { order: 2; position: sticky; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 6; align-self: center; width: min(640px, 100%); margin-top: 14px; display: grid; grid-template-columns: 68px 1fr auto; column-gap: 18px; align-content: center; align-items: center; min-height: 100px; padding: 12px 22px 16px 12px; border-radius: 52px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 22px 44px -22px rgba(30, 20, 6, .5), 0 2px 8px -4px rgba(30, 20, 6, .18); }
+.voice .talk { order: 2; position: sticky; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 6; align-self: center; margin-top: 14px; }
 .mac { order: 1; box-shadow: var(--lift); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: linear-gradient(170deg, var(--sky-1), var(--sky-2)); }
 .menubar { display: flex; align-items: center; gap: 18px; height: 34px; padding-inline: 16px; background: color-mix(in srgb, var(--surface) 78%, transparent); font-size: 13px; }
 .menubar .app { font-weight: 650; }
@@ -19,43 +19,8 @@
 .mb-reflex.live { background: var(--orange); color: var(--on-orange); }
 .mb-reflex.live i { background: currentColor; animation: twinkle 1s ease-in-out infinite; }
 .desktop { display: grid; grid-template-columns: 1fr 390px; gap: 24px; padding: 24px; min-height: 500px; }
-.panel { display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); align-self: stretch; }
-.talk p { grid-column: 2; font: 400 clamp(22px, 2.6vw, 30px)/1.15 var(--serif); }
-.mic { grid-column: 1; grid-row: 1 / span 2; width: 68px; height: 68px; display: grid; place-items: center; border-radius: 50%; background: var(--orange); color: var(--on-orange); box-shadow: 0 5px 0 color-mix(in srgb, var(--orange) 62%, #000); touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; transition: transform .12s, box-shadow .2s; }
-.mic svg { width: 30px; height: 30px; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.mic svg path { fill: none; }
-.mic:hover { transform: translateY(-1px); }
-.mic.down { transform: translateY(4px); box-shadow: 0 1px 0 color-mix(in srgb, var(--orange) 62%, #000), 0 0 0 9px color-mix(in srgb, var(--orange) 26%, transparent); }
-.mic:focus-visible { border-radius: 50%; outline-color: var(--ink); }
-.hearing { grid-column: 2; display: flex; align-items: center; gap: 10px; min-height: 24px; font-size: 13.5px; color: var(--ink-3); }
-.wave { display: none; gap: 3px; align-items: center; height: 22px; flex: none; }
-.wave.on { display: inline-flex; }
-.wave i { width: 3px; height: 6px; border-radius: 2px; background: var(--orange); }
-.wave.on i { animation: wave .8s ease-in-out infinite; }
-.wave i:nth-child(3n+2) { animation-delay: -.25s; }
-.wave i:nth-child(3n) { animation-delay: -.55s; }
-.wave i:nth-child(4n) { animation-delay: -.4s; }
-@keyframes wave { 50% { height: 22px; } }
-.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.steps li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; font-size: 15px; animation: rise .35s cubic-bezier(.3,1.5,.5,1) both; }
-.steps li::before { content: ""; width: 14px; height: 14px; margin-top: 4px; border-radius: 50%; border: 2px solid var(--line); }
-.steps li.now::before { border-color: var(--orange) transparent var(--orange) var(--orange); animation: spin .7s linear infinite; }
-.steps li.done::before { border-color: var(--ink); background: var(--ink); box-shadow: inset 0 0 0 2px var(--surface); }
-.steps li.halted { color: var(--ink-3); text-decoration: line-through; }
-.steps small { display: block; color: var(--ink-3); font-size: 13px; }
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
-.approve { border: 2px solid var(--orange); border-radius: 12px; padding: 14px; animation: rise .4s cubic-bezier(.3,1.7,.5,1) both; }
-.approve p { font-weight: 560; font-size: 15px; }
-.approve ul { list-style: none; margin: 8px 0 12px; padding: 0; font-size: 13.5px; color: var(--ink-2); }
-.approve div { display: flex; gap: 8px; }
 .result { animation: rise .4s cubic-bezier(.3,1.7,.5,1) both; }
 .result p { font-size: 15px; margin-bottom: 10px; }
-.stop { grid-column: 3; grid-row: 1 / span 2; display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 8px 0 16px; border-radius: 10px; border: 1.5px solid var(--ink); font-weight: 560; font-size: 15px; }
-.stop kbd { font: 500 12px var(--sans); border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 5px; padding: 2px 7px; }
-.stop:not([disabled]):hover { background: var(--ink); color: var(--paper); }
-.stop[disabled] { display: none; }
-.steps:empty::before { content: "Steps show up here as Reflex works."; font-size: 14px; color: var(--ink-3); }
 .approve, .result { scroll-margin-bottom: 140px; }
 
 .stage { position: relative; min-height: 340px; }
@@ -94,10 +59,6 @@
 .settings li { display: flex; align-items: center; justify-content: space-between; padding: 11px 10px; border-bottom: 1px solid var(--line); border-radius: 8px; }
 .settings li.target { outline: 3px solid var(--orange); outline-offset: -2px; animation: pulse 1.1s ease-in-out infinite; }
 @keyframes pulse { 50% { outline-color: transparent; } }
-.toggle { width: 36px; height: 21px; border-radius: 20px; background: var(--line); position: relative; }
-.toggle::after { content: ""; position: absolute; width: 17px; height: 17px; left: 2px; top: 2px; border-radius: 50%; background: #fff; transition: transform .3s cubic-bezier(.3,1.8,.5,1); }
-.toggle.on { background: var(--orange); }
-.toggle.on::after { transform: translateX(15px); }
 
 .skills { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 22px; }
 .skills ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; }

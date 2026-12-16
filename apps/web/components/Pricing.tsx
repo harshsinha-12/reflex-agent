@@ -1,10 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useState } from 'react';
+import { Segmented } from '@/components/ui/Segmented';
 import { store } from '@/lib/store';
 
-const CURRENCIES = ['INR', 'USD'] as const;
-type Currency = (typeof CURRENCIES)[number];
+type Currency = 'INR' | 'USD';
+
+const CURRENCIES = [{ value: 'INR', label: '₹ INR' }, { value: 'USD', label: '$ USD' }] as const;
 
 /* Placeholder prices. Monthly only. No checkout yet. */
 const PRICES: Record<Currency, { free: string; pro: string }> = {
@@ -15,7 +17,6 @@ const PRICES: Record<Currency, { free: string; pro: string }> = {
 export function Pricing() {
   const [currency, setCurrency] = useState<Currency>('INR');
   const [flips, setFlips] = useState(0); // a new key replays the flip
-  const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
     const saved = store.get('reflex-currency');
@@ -29,27 +30,13 @@ export function Pricing() {
     store.set('reflex-currency', next);
   };
 
-  const arrows = (index: number) => (e: KeyboardEvent) => {
-    if (!e.key.startsWith('Arrow')) return;
-    e.preventDefault();
-    const other = (index + 1) % CURRENCIES.length;
-    buttons.current[other]?.focus();
-    choose(CURRENCIES[other]);
-  };
-
   const price = (value: string) => <b key={flips} className={flips ? 'flip' : undefined}>{value}</b>;
 
   return (
     <section className="pricing wrap" id="pricing" aria-labelledby="price-title">
       <div className="sec-head">
         <h2 id="price-title">Bring a key,<br />or don&apos;t.</h2>
-        <div className="currency" role="radiogroup" aria-label="Currency">
-          {CURRENCIES.map((code, i) => (
-            <button key={code} ref={(element) => { buttons.current[i] = element; }} type="button" role="radio" data-cur={code} aria-checked={currency === code} tabIndex={currency === code ? 0 : -1} onClick={() => choose(code)} onKeyDown={arrows(i)}>
-              {code === 'INR' ? '₹ INR' : '$ USD'}
-            </button>
-          ))}
-        </div>
+        <Segmented className="currency" label="Currency" options={CURRENCIES} value={currency} onChange={choose} />
       </div>
       <div className="plans">
         <article className="plan">

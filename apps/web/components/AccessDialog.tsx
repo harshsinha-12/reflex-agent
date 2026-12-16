@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Field } from '@/components/ui/Field';
 
 /* Opens from any [data-access] button. Nothing is sent or saved yet. */
 export function AccessDialog() {
@@ -41,9 +42,7 @@ export function AccessDialog() {
       <form ref={form} id="accessForm" noValidate hidden={done} onSubmit={submit}>
         <h2 id="access-title">{pro ? 'Get early access to Pro' : 'Get early access'}</h2>
         <p id="accessNote">{pro ? 'One email when Pro opens. No card needed now.' : 'One email when there is something to download.'}</p>
-        <label htmlFor="email">Email</label>
-        <input ref={email} id="email" type="email" autoComplete="email" placeholder="you@example.com" aria-describedby="emailErr" aria-invalid={invalid || undefined} />
-        <p className="err" id="emailErr" role="alert" hidden={!invalid}>That doesn&apos;t look like an email address. Check for a typo.</p>
+        <Field ref={email} id="email" label="Email" type="email" autoComplete="email" placeholder="you@example.com" error={invalid ? "That doesn't look like an email address. Check for a typo." : undefined} />
         <button type="submit" className="btn primary">Join the list</button>
       </form>
       <div id="accessDone" hidden={!done}>

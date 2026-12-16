@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Instrument_Serif } from 'next/font/google';
 import { themeBootScript } from '@/lib/theme-boot';
+import '@/styles/tokens.css';
 import '@/styles/base.css';
+import '@/styles/ui.css';
 import '@/styles/hero.css';
 import '@/styles/lamp.css';
 import '@/styles/demo.css';

@@ -1,12 +1,14 @@
 'use client';
 
-import { Fragment, useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
+import { Approval } from '@/components/ui/Approval';
+import { Button } from '@/components/ui/Button';
+import { Steps } from '@/components/ui/Steps';
+import { TalkBar } from '@/components/ui/TalkBar';
 import { reducedMotion } from '@/lib/motion';
 import { DemoStage } from './DemoStage';
 import { ORDER, TASKS } from './tasks';
 import { useVoiceDemo } from './useVoiceDemo';
-
-const isPressKey = (e: KeyboardEvent) => e.key === ' ' || e.key === 'Enter';
 
 function Clock() {
   const [time, setTime] = useState('9:41');
@@ -39,46 +41,7 @@ export function Demo() {
       </div>
 
       <div className="voice" ref={demo.voiceRef}>
-        <div className="talk" role="group" aria-label="Talk to Reflex">
-          <button
-            type="button"
-            className={demo.held ? 'mic down' : 'mic'}
-            id="mic"
-            aria-labelledby="micLabel"
-            onPointerDown={(e) => {
-              if (e.button) return;
-              e.currentTarget.setPointerCapture(e.pointerId);
-              demo.micDown();
-            }}
-            onPointerUp={demo.micUp}
-            onPointerCancel={demo.micUp}
-            onLostPointerCapture={demo.micUp}
-            onBlur={demo.micUp}
-            onKeyDown={(e) => {
-              if (!isPressKey(e)) return;
-              e.preventDefault();
-              if (!e.repeat) demo.micDown();
-            }}
-            onKeyUp={(e) => {
-              if (!isPressKey(e)) return;
-              e.preventDefault();
-              demo.micUp();
-            }}
-            onContextMenu={(e) => e.preventDefault()}
-            // Screen readers send a bare click with nothing to hold, so run the next phrase.
-            onClick={(e) => { if (e.detail === 0) demo.heardNext(); }}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5" /></svg>
-          </button>
-          <p id="said">{demo.said}</p>
-          <div className="hearing">
-            <span className={demo.listening ? 'wave on' : 'wave'} id="wave" aria-hidden="true">
-              {Array.from({ length: 9 }, (_, i) => <i key={i} />)}
-            </span>
-            <span id="micLabel">{demo.micLabel}</span>
-          </div>
-          <button type="button" className="stop" id="stop" disabled={!demo.running} onClick={demo.stop}>Stop <kbd>esc</kbd></button>
-        </div>
+        <TalkBar said={demo.said} hint={demo.micLabel} listening={demo.listening} held={demo.held} running={demo.running} onPress={demo.micDown} onRelease={demo.micUp} onBareClick={demo.heardNext} onStop={demo.stop} />
 
         <div className="mac">
           <div className="menubar" aria-hidden="true">
@@ -95,26 +58,13 @@ export function Demo() {
               </Fragment>
             </div>
             <div className="panel">
-              <ol className="steps" id="steps">
-                {demo.steps.map((step) => (
-                  <li key={step.id} className={step.state}><span>{step.title}<small>{step.detail}</small></span></li>
-                ))}
-              </ol>
-              <div className="approve" id="approve" ref={approveRef} hidden={!demo.approval}>
-                <p id="approveText">{demo.approval?.text}</p>
-                <ul id="approveList" hidden={!demo.approval?.list.length}>
-                  {demo.approval?.list.map((line) => <li key={line}>{line}</li>)}
-                </ul>
-                <div>
-                  <button type="button" className="btn primary small" id="approveYes" onClick={() => demo.answer(true)}>Approve</button>
-                  <button type="button" className="btn ghost small" id="approveNo" onClick={() => demo.answer(false)}>Not now</button>
-                </div>
-              </div>
+              <Steps steps={demo.steps} id="steps" />
+              <Approval ref={approveRef} hidden={!demo.approval} question={demo.approval?.text} changes={demo.approval?.list} onAnswer={demo.answer} />
               <div className="result" id="result" hidden={!demo.result}>
                 <p id="resultText">{demo.result?.text}</p>
-                <button type="button" className="btn ghost small" id="saveSkill" hidden={!demo.result?.skill} disabled={demo.result?.saved} onClick={demo.save}>
+                <Button size="small" variant="ghost" id="saveSkill" hidden={!demo.result?.skill} disabled={demo.result?.saved} onClick={demo.save}>
                   {demo.result?.saved ? 'Saved' : 'Save as skill'}
-                </button>
+                </Button>
               </div>
               <p className="sr-only" role="status" id="announce">{demo.announcement}</p>
             </div>
