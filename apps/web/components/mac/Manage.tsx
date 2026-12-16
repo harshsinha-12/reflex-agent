@@ -88,7 +88,7 @@ export function Settings({ go }: { go: Go }) {
       </Rows>
       <h3>Model and data</h3>
       <Rows>
-        <Row title="Gemini, with your key" detail="Kept in your Keychain"><Button size="small" variant="ghost" onClick={() => go('model')}>Change</Button></Row>
+        <Row title="OpenAI, with your key" detail="Kept in your Keychain"><Button size="small" variant="ghost" onClick={() => go('model')}>Change</Button></Row>
       </Rows>
       <p className="m-small">Keep history for</p>
       <Segmented label="Keep history for" options={KEEP} value={keep} onChange={setKeep} />
@@ -100,7 +100,7 @@ export function Problems({ go }: { go: Go }) {
   return (
     <Window title="Reflex needs you" size="wide">
       <Notice tone="warn" title="Reflex can't see your screen" action={<Button size="small" variant="ghost" onClick={() => go('permissions')}>Open settings</Button>}>Screen Recording was turned off.</Notice>
-      <Notice tone="error" title="Your key was rejected" action={<Button size="small" variant="ghost" onClick={() => go('model')}>Update key</Button>}>Gemini did not accept it. Nothing was run.</Notice>
+      <Notice tone="error" title="Your key was rejected" action={<Button size="small" variant="ghost" onClick={() => go('model')}>Update key</Button>}>OpenAI did not accept it. Nothing was run.</Notice>
       <Notice tone="error" title="You're offline" action={<Button size="small" variant="ghost" onClick={() => go('talk')}>Try again</Button>}>Connect to the internet, then ask again.</Notice>
       <Notice title="Stopped to ask" action={<Button size="small" variant="ghost" onClick={() => go('working')}>See the task</Button>}>The button moved since Reflex looked. It will look again before clicking.</Notice>
     </Window>
