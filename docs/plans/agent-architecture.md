@@ -17,7 +17,7 @@ Goal: one reviewable PR that records these decisions so the P0 and P1 work build
 **Decisions to record (agreed on 16 December 2026):**
 - **Models:** OpenAI-first. Exact model IDs are confirmed against OpenAI's docs at integration, because sources disagreed on names.
 - **User keys:** stay on each Mac in the Keychain. The gateway runs inside the app for your own keys. The cloud gateway serves Pro only. Free requests never pass through our servers, which matches the current site copy.
-- **Voice:** realtime delegate first. On-device speech recognition (Parakeet, WhisperKit as backup) is the fallback and the fast path.
+- **Voice:** realtime only in v1. On-device speech to text (Parakeet, WhisperKit as backup) and a fix-up text model are parked until voice metrics show they are needed.
 - **No agent can approve.** Approvals happen only by click or key press. Stop works locally.
 
 ## Review findings
@@ -44,6 +44,8 @@ A self-review of the first draft found these gaps. Each one now has a home in th
 3. **Where decisions live:** one record per decision in `docs/decisions/`.
 4. **PR flow:** this plan PR first. The docs PR follows after approval.
 
+See [the implementation plan](implementation.md) for the build order.
+
 ## Who pays for what
 
 There are two plans and one optional connection, which makes two independent switches:
@@ -57,10 +59,10 @@ There are two plans and one optional connection, which makes two independent swi
 | Your key | Your key | Off |
 | Your key + Codex | Your key | Your Codex login |
 
-On-device speech to text and Tier 0 need no key in any setup.
+Tier 0 needs no key in any setup.
 
 Edge cases the docs must cover:
-- **A key without realtime access** (for example Groq or OpenRouter): voice falls back to on-device speech to text, which feeds the text planner.
+- **A key without realtime access** (for example Groq or OpenRouter): voice is unavailable in v1, and typed commands still work. The app says so plainly.
 - **No Codex login:** the code delegate is off. Settings shows "Sign in to Codex to enable code tasks."
 - **A ChatGPT plan only, with no API key and no Pro:** only Codex works, because a ChatGPT plan does not include API access. Setup says plainly that the assistant needs an API key or Pro.
 - **Codex rate limits** on ChatGPT plans: the checker treats "rate limited" as a clean failure, never as a half-applied change.
@@ -75,7 +77,7 @@ Edge cases the docs must cover:
 ## Files
 
 ### New: `docs/AGENTS-AND-MODELS.md` (commit 1)
-- **Model roster:** OpenAI Realtime, GPT-5.x mini-class, GPT-5.x flagship, OpenAI computer-use, Codex CLI, Parakeet or WhisperKit, optional UI-TARS on MLX, and "no model" for Tier 0.
+- **Model roster:** OpenAI Realtime, GPT-5.x mini-class, GPT-5.x flagship, OpenAI computer-use, Codex CLI, optional UI-TARS on MLX, and "no model" for Tier 0.
 - **Swap rule:** the router replaces each model for users on their own keys.
 - **Seven agents,** each with job, model, tools, and what it cannot do:
   - Voice
@@ -122,7 +124,7 @@ Edge cases the docs must cover:
   2. OpenAI-compatible (covers OpenRouter, Groq, Together, Ollama, LM Studio, and Gemini's compatible endpoint)
   3. Gemini native
   4. Anthropic native
-- **Realtime fallback:** without a realtime-capable key, the app falls back to local speech recognition.
+- **No realtime key:** without a realtime-capable key, voice is off and typed commands still work. On-device speech to text is parked.
 - **Build vs buy:** no embedded Python proxy. Evaluate the Vercel AI SDK or Portkey behind our own interface. Accept OpenRouter keys.
 - **Model quality labels in Settings,** based on harness scores.
 
@@ -164,7 +166,7 @@ Edge cases the docs must cover:
   - `0006-spend-caps-on-by-default.md`
   - Renumber the sections.
 - **`docs/ROADMAP.md`:**
-  - P1 adds the gateway (OpenAI and OpenAI-compatible adapters), the realtime delegate, and the local speech-recognition fallback.
+  - P1 adds the gateway (OpenAI and OpenAI-compatible adapters), and the realtime delegate. Local speech recognition is listed as parked.
   - The repository layout gains `packages/gateway`, `packages/voice` and `packages/agents`.
   - Replace the em dashes in the phase headings with a colon.
 - **`docs/RESEARCH.md`:** add candidates to evaluate: WhisperKit, speech-swift (Parakeet), Codex CLI, the Vercel AI SDK, the Portkey gateway, OpenRouter.

@@ -51,11 +51,11 @@ export function Permissions({ go }: { go: Go }) {
 }
 
 const PLANS = [{ value: 'key', label: 'My API key' }, { value: 'pro', label: 'Pro' }] as const;
-const PROVIDERS = [{ value: 'gemini', label: 'Gemini' }, { value: 'openai', label: 'OpenAI' }] as const;
+const PROVIDERS = [{ value: 'openai', label: 'OpenAI' }, { value: 'gemini', label: 'Gemini' }] as const;
 
 export function Model({ go }: { go: Go }) {
   const [plan, setPlan] = useState<'key' | 'pro'>('key');
-  const [provider, setProvider] = useState<'gemini' | 'openai'>('gemini');
+  const [provider, setProvider] = useState<'gemini' | 'openai'>('openai');
   const [key, setKey] = useState('');
 
   return (

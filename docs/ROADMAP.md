@@ -4,7 +4,9 @@
 
 Phases are ordered by dependency, not fixed calendar commitments. Every phase needs an acceptance gate. Begin with a single Mac and synthetic fixtures, not real email or production accounts.
 
-## P0 — Native desktop core
+The step-by-step build order is in [the implementation plan](plans/implementation.md).
+
+## P0: Native desktop core
 
 - [ ] Create signed/local-dev Swift app with menu-bar controls, permission onboarding and activation/stop shortcuts.
 - [ ] Capture selected window with ScreenCaptureKit and expose frame metadata.
@@ -14,16 +16,17 @@ Phases are ordered by dependency, not fixed calendar commitments. Every phase ne
 
 **Gate:** open a test app, locate a button semantically, execute it and assert resulting state; cancellation stops queued actions. No model required.
 
-## P1 — Real-time interaction
+## P1: Real-time interaction
 
 - [ ] Implement audio streaming, VAD, transcript events and barge-in.
-- [ ] Integrate first realtime provider behind an adapter; support a text-command fallback.
+- [ ] Build the [model gateway](GATEWAY.md) with OpenAI and OpenAI-compatible adapters.
+- [ ] Add the realtime voice delegate; typed commands work without it. On-device speech recognition is parked.
 - [ ] Wire a small set of allowlisted tools; show active task and pending approvals.
 - [ ] Test reconnection, duplicate tool calls and provider cancellation.
 
 **Gate:** voice can open a test app and perform a scoped action. Stop works during model generation and execution; measure latency.
 
-## P2 — Hybrid execution
+## P2: Hybrid execution
 
 - [ ] Add versioned world state, dirty-region selection and event-driven waits.
 - [ ] Add three-tier router with explicit escalation rules.
@@ -33,7 +36,7 @@ Phases are ordered by dependency, not fixed calendar commitments. Every phase ne
 
 **Gate:** same 20 deterministic fixtures succeed with hybrid and baseline paths; report matched latency, success and cost. No speculative effects on the live desktop.
 
-## P3 — Procedural memory
+## P3: Procedural memory
 
 - [ ] Store scoped trace metadata in SQLite with retention/deletion.
 - [ ] Compile verified traces to typed skills with parameters and pre/postconditions.
@@ -42,7 +45,7 @@ Phases are ordered by dependency, not fixed calendar commitments. Every phase ne
 
 **Gate:** a reviewed skill replays correctly and refuses stale state or changed scope; failure triggers safe replan.
 
-## P4 — Evaluation and release
+## P4: Evaluation and release
 
 - [ ] Expand to 50+ versioned fixture tasks across Finder, browser, editor, terminal and documents.
 - [ ] Add randomized repeats, latency breakdown, model/cost accounting and ablations.
@@ -57,9 +60,14 @@ Phases are ordered by dependency, not fixed calendar commitments. Every phase ne
 ```text
 apps/
   macos/                  SwiftUI host, capture, accessibility, overlay
+  web/                    Landing, sign-in and account pages
+  cloud/                  Sign-in, usage, Pro gateway and session tokens
 packages/
   protocol/               Shared action and observation schemas
-  runtime/                Event loop, routing, provider adapters
+  runtime/                Event loop and routing
+  gateway/                Provider adapters, key intake, metering and caps
+  agents/                 Agent definitions and prompts
+  voice/                  Realtime session and voice tools
   world-state/            Versioned observations and scene graph
   executor/               Registry, scheduler, locks, verification
   safety/                 Capabilities, approvals, cancellation
@@ -73,4 +81,4 @@ docs/
   assets/                 Versioned SVG illustrations
 ```
 
-The layout is planned, not a claim that these directories already contain code.
+Only `apps/web` contains code today. The rest is planned.

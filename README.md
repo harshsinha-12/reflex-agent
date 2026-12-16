@@ -8,6 +8,9 @@
 
 <p align="center">
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+  <a href="docs/AGENTS-AND-MODELS.md">Agents and models</a> ·
+  <a href="docs/GATEWAY.md">Gateway</a> ·
+  <a href="docs/TOOLS.md">Tools</a> ·
   <a href="docs/ROADMAP.md">Roadmap</a> ·
   <a href="docs/BENCHMARKS.md">Benchmarks</a> ·
   <a href="docs/RESEARCH.md">Research</a>
@@ -38,6 +41,12 @@ Reflex is a local-first macOS agent with a native Swift host and a proposed Type
 
 Read the [architecture specification](docs/ARCHITECTURE.md) for interfaces, scheduling, memory and failure modes.
 
+## Agents and models
+
+<img src="docs/assets/agents.svg" alt="Agents propose steps; a policy gate, your approval, an executor and a checker decide what happens" width="100%" />
+
+Models propose. Ordinary code decides and acts. A realtime voice model hands work to a planner, readers look without changing anything, and risky steps wait for your click or key press. Read [agents and models](docs/AGENTS-AND-MODELS.md), the [gateway](docs/GATEWAY.md) that talks to providers and the [tool catalog](docs/TOOLS.md).
+
 ## Speed is a systems problem
 
 <img src="docs/assets/latency.svg" alt="Conceptual sequential GUI execution compared with planning once and batching guarded native actions" width="100%" />
@@ -66,8 +75,8 @@ A successfully completed task can become a parameterized skill. On subsequent re
 | Desktop tools | AXUIElement, CGEvent, Apple Vision, NSWorkspace |
 | Browser | Playwright / CDP, opt-in browser profile |
 | Runtime | TypeScript, Bun or Node, typed IPC |
-| Voice / intelligence | Gemini Live or OpenAI Realtime; configurable planner |
-| Local inference | MLX; local speech recognition as an option |
+| Voice / intelligence | OpenAI Realtime and text models first, through our own gateway |
+| Local inference | Not in v1; MLX and on-device speech recognition are parked |
 | Memory | SQLite / FTS5; Keychain for secrets |
 | Evaluation | Reproducible local fixtures, traces, OSWorld-compatible track |
 
@@ -84,7 +93,7 @@ See [implementation roadmap](docs/ROADMAP.md) for milestones, acceptance tests a
 | Local action dispatch P50 | < 50 ms |
 | User interruption P95 | < 100 ms |
 | Voice-to-first-safe-action P50 | < 500 ms on supported commands |
-| Repeated workflow speedup | 5–10× vs a matched baseline |
+| Repeated workflow speedup | 5 to 10× vs a matched baseline |
 | Routine task success | > 95% on a fixed supported suite |
 | Unauthorized actions | 0 in the defined safety suite |
 
