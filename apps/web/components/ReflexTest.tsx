@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { playKey } from '@/lib/sounds';
 import { FootLamp } from './lamp/FootLamp';
 
 const KEYS = ['r', 'e', 'f', 'l', 'e', 'x'];
@@ -23,8 +24,9 @@ export function ReflexTest() {
     setMessage(text);
   };
 
-  const press = (letter: string) => {
+  const press = (letter: string, index = KEYS.indexOf(letter)) => {
     const current = test.current;
+    playKey(index, current.state === 'lit' && letter === KEYS[current.index]);
     if (current.state === 'armed') return end('Too soon. Press start and try again.');
     if (current.state !== 'lit') return;
     if (letter !== KEYS[current.index]) return setMessage('Not that one. The orange one.');
@@ -81,7 +83,7 @@ export function ReflexTest() {
         <div className="keys" id="keys">
           {KEYS.map((letter, i) => (
             <button key={i} type="button" data-key={letter} className={[lit === i && 'lit', down === letter && 'down'].filter(Boolean).join(' ') || undefined}
-              onPointerDown={() => press(letter)} onClick={(e) => { if (e.detail === 0) press(letter); }}>
+              onPointerDown={() => press(letter, i)} onClick={(e) => { if (e.detail === 0) press(letter, i); }}>
               {letter.toUpperCase()}
             </button>
           ))}
