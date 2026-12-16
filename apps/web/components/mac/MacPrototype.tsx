@@ -6,6 +6,7 @@ import { Segmented } from '@/components/ui/Segmented';
 import { setTheme, useTheme } from '@/lib/theme';
 import { Desktop } from './Desktop';
 import { Approve, Done, Menu, Moving, Send, Stopped, Talk, Unchanged, Working } from './Everyday';
+import { History, Problems, Review, Settings, Skills } from './Manage';
 import { GROUPS, IDS, titleOf, type Go, type ScreenId } from './screens';
 import { Install, Model, Permissions } from './Setup';
 
@@ -51,7 +52,7 @@ export function MacPrototype() {
   }, [screen]);
 
   const props = { go };
-  const views: Partial<Record<ScreenId, React.ReactNode>> = {
+  const views: Record<ScreenId, React.ReactNode> = {
     install: <Install {...props} />,
     permissions: <Permissions {...props} />,
     model: <Model {...props} />,
@@ -64,6 +65,11 @@ export function MacPrototype() {
     send: <Send />,
     stopped: <Stopped {...props} />,
     done: <Done {...props} />,
+    history: <History {...props} />,
+    skills: <Skills {...props} />,
+    review: <Review {...props} />,
+    settings: <Settings {...props} />,
+    problems: <Problems {...props} />,
   };
 
   return (
