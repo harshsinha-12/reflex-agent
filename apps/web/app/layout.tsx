@@ -6,6 +6,7 @@ import '@/styles/hero.css';
 import '@/styles/lamp.css';
 import '@/styles/demo.css';
 import '@/styles/sections.css';
+import '@/styles/footer.css';
 import '@/styles/responsive.css';
 
 const serif = Instrument_Serif({ weight: '400', style: ['normal', 'italic'], subsets: ['latin', 'latin-ext'], variable: '--font-serif' });

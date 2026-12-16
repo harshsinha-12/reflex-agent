@@ -1,11 +1,12 @@
 import { AccessDialog } from '@/components/AccessDialog';
 import { Charge } from '@/components/Charge';
+import { Demo } from '@/components/demo/Demo';
+import { Footer } from '@/components/Footer';
 import { Hero } from '@/components/Hero';
+import { PageStage } from '@/components/lamp/PageStage';
 import { Nav } from '@/components/Nav';
 import { Pricing } from '@/components/Pricing';
 import { Questions } from '@/components/Questions';
-import { Demo } from '@/components/demo/Demo';
-import { PageStage } from '@/components/lamp/PageStage';
 
 export default function LandingPage() {
   return (
@@ -20,6 +21,7 @@ export default function LandingPage() {
         <Pricing />
         <Questions />
       </main>
+      <Footer />
       <AccessDialog />
     </>
   );

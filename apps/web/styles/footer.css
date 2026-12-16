@@ -1,0 +1,30 @@
+/* ---------- footer: reflex test on the desk ---------- */
+.foot { position: relative; text-align: center; margin-top: -40px; }
+.footview { bottom: 64px; -webkit-mask-image: linear-gradient(transparent, #000 34%, #000 76%, transparent 99%); mask-image: linear-gradient(transparent, #000 34%, #000 76%, transparent 99%); }
+.footview .clouds { height: 56%; }
+.footview .orb { display: none; }
+.reflex-test { position: relative; z-index: 1; padding-top: clamp(96px, 11vw, 150px); }
+.reflex-test p { margin-top: 14px; color: var(--ink-2); min-height: 27px; }
+.foot-scene { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: center; gap: clamp(8px, 3vw, 44px); margin-top: 8px; }
+.keys { display: flex; justify-content: center; gap: clamp(6px, 1.2vw, 16px); padding-bottom: 8px; }
+.foot-mug { width: 76px; flex: none; margin-bottom: -3px; }
+.foot-mug svg { display: block; width: 100%; overflow: visible; }
+.foot-mug .body { fill: #FFFDF8; stroke: var(--line); }
+.foot-mug .handle { fill: none; stroke: #FFFDF8; stroke-width: 9; }
+[data-theme="dark"] .foot-mug .body { fill: #D9C6AD; stroke: none; }
+[data-theme="dark"] .foot-mug .handle { stroke: #D9C6AD; }
+.foot-mug .band { fill: var(--orange); }
+.foot-mug .steam path { fill: none; stroke: color-mix(in srgb, var(--ink) 28%, transparent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 14 30; animation: steam 3.4s linear infinite; }
+.sleeper { position: relative; width: 190px; aspect-ratio: 320 / 420; flex: none; margin-bottom: -13px; }
+.sleeper svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.sleeper .l-grab { pointer-events: none; }
+.keys button { width: clamp(44px, 8.6vw, 112px); aspect-ratio: 1 / 1; border-radius: clamp(10px, 1.6vw, 22px); background: var(--surface); border: 1.5px solid var(--frame); box-shadow: 0 10px 0 var(--frame); font: 400 clamp(26px, 5vw, 64px)/1 var(--serif); transition: transform .12s cubic-bezier(.3,2,.5,1), box-shadow .12s, background-color .12s; }
+.keys button:hover { transform: translateY(-3px); box-shadow: 0 13px 0 var(--frame); }
+.keys button:active, .keys button.down { transform: translateY(8px); box-shadow: 0 2px 0 var(--frame); }
+.keys button.lit { background: var(--orange); color: var(--on-orange); box-shadow: 0 10px 0 var(--frame), 0 0 46px rgba(240, 115, 76, .75); animation: bump .45s cubic-bezier(.3,2,.5,1); }
+#startTest { margin-top: 26px; }
+.foot-desk { position: relative; z-index: 1; border-top: 1px solid var(--line); }
+.foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-block: 30px 34px; font-size: 14.5px; text-align: left; }
+.foot-row nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.foot-row nav a { text-underline-offset: 4px; }
+.foot-row .brand i { background: var(--orange); }
