@@ -29,7 +29,7 @@ On-device models (UI-TARS on MLX for grounding, Parakeet or WhisperKit for speec
 | --- | --- | --- | --- |
 | Voice | Talk with you and hand work to the planner | `run_task`, `stop_task`, `answer_question`, `get_status` | Approve, touch the desktop, report unverified success |
 | Intent | One call: turn a request into a typed intent, or a question | None | Call tools or act |
-| Planner | Main loop: break the task into steps and recover | `plan.propose`, `world.snapshot`, `skills.search`, readers | Execute or approve |
+| Planner | Main loop: break the task into steps and recover | `plan.propose`, `world.snapshot`, `skills.search`, `code.delegate`, readers | Execute or approve |
 | Readers | Look at the screen, files or a page and report back | [Read tools](TOOLS.md#read) | Change anything |
 | Grounding | Find the control for a step, from accessibility data or pixels | `ax.snapshot`, `screen.capture` | Click or type |
 | Skill compiler | Offline: turn verified traces into draft skills | Redacted traces | Enable a skill |
@@ -84,6 +84,7 @@ The count above is an example. The voice agent only says what the checker verifi
 - `run_task` carries the raw transcript along with the model's version of the request, so the planner can see both.
 - `run_task` returns at once. Every voice tool call carries an idempotency key, so a repeated call does not run twice.
 - It narrates verified outcomes only.
+- The Mac opens the realtime connection itself with a short-lived token, from your provider on your own key or from our cloud on Pro. Our servers never relay the audio.
 - Stop works locally through a hotkey, without the model. `stop_task` is a convenience on top.
 - Voice is realtime only in v1. Without a realtime-capable key, voice is off and typed commands still work.
 
