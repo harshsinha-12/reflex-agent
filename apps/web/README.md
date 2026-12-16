@@ -12,11 +12,13 @@ Reflex itself is pre-implementation. The demo on this page is scripted: it uses 
 
 ## Run it
 
+This app is a workspace of the repo root, which holds the only lockfile. Run these from the root:
+
 ```bash
-cd apps/web
-npm install              # also installs the git pre-commit hook for this repo
+npm install              # all workspaces, and the git pre-commit hook
 npm run dev              # http://localhost:3000
-npm run check            # typecheck, lint, format, and contrast
+npm run check            # typecheck, lint, format, tests and contrast
+npm test
 npm run typecheck
 npm run lint
 npm run format
@@ -24,7 +26,7 @@ npm run check:contrast   # colour pairs against WCAG AA, both themes
 npm run build            # fetches the two Google Fonts at build time
 ```
 
-Commits run Prettier and ESLint on staged files, then the typecheck. `npm run format` writes the whole repo, not only this app. Stylesheets are left as written.
+Commits run Prettier and ESLint on staged files, then the typecheck. If you had installed inside `apps/web` before, delete its `node_modules` and run `npm install` at the root. `npm run format` writes the whole repo, not only this app. Stylesheets are left as written.
 
 ## How it fits together
 

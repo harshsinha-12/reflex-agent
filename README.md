@@ -101,6 +101,14 @@ These are **unvalidated targets**, not benchmark results or verified comparisons
 
 ## Getting started
 
-There is no runnable application yet. Start with the architecture and roadmap, then implement the native desktop core. Contributions and design discussion are welcome; a software license and distribution policy still need to be selected.
+The repo is an npm workspace (Node 22.12 or newer). Today it runs the web prototype only:
+
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run check   # typecheck, lint, format, tests and contrast
+```
+
+There is no runnable agent yet. Start with the architecture and roadmap, then implement the native desktop core. Contributions and design discussion are welcome; a software license and distribution policy still need to be selected.
 
 Built by [Harsh Sinha](https://github.com/harshsinha-12).
