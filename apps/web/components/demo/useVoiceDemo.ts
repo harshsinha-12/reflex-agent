@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Step } from '@/components/ui/Steps';
 import { react } from '@/lib/lamp-stage';
 import { reducedMotion } from '@/lib/motion';
+import { playListen, playMiss, playSend, playStop } from '@/lib/sounds';
 import { EMPTY_SCENE, ORDER, TASKS, type Scene, type Task, type TaskContext, type TaskKey } from './tasks';
 
 type Run = { key: TaskKey; task: Task; controller: AbortController; done: string[]; partial: string; phase: 'listening' | 'working' };
@@ -166,6 +167,7 @@ export function useVoiceDemo() {
 
   /* Tapping a phrase plays it as if spoken. */
   function start(key: TaskKey) {
+    playListen();
     const run = prepare(key);
     setMicLabel('Listening...');
     listen(run).then(() => sleep(250, run.controller.signal)).then(() => execute(run)).catch(ignoreStop);
@@ -174,6 +176,7 @@ export function useVoiceDemo() {
   function stop() {
     const run = runRef.current;
     if (!run) return;
+    playStop();
     run.controller.abort();
     runRef.current = null;
     setListening(false);
@@ -197,6 +200,7 @@ export function useVoiceDemo() {
       stop();
       return;
     }
+    playListen();
     const run = prepare(nextKey());
     let release = () => {};
     const released = new Promise<void>((resolve) => { release = resolve; });
@@ -215,7 +219,11 @@ export function useVoiceDemo() {
     pressRef.current = null;
     setHeld(false);
     if (press.interrupt) return;
-    if (press.heard) return press.release();
+    if (press.heard) {
+      playSend();
+      return press.release();
+    }
+    playMiss();
     if (runRef.current !== press.run) return;
     press.run.controller.abort();
     runRef.current = null;

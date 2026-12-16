@@ -2,6 +2,7 @@
    in the footer. This module owns what they share, including the single animation loop. */
 import type { Lamp } from './lamp';
 import { reducedMotion } from './motion';
+import { playChain, playLamp } from './sounds';
 import { getTheme, setTheme, type Theme } from './theme';
 
 type Kind = 'hero' | 'mini' | 'foot';
@@ -74,12 +75,23 @@ function reveal(next: Theme, origin: Point) {
 export function toggleLamp(chosen?: Kind) {
   if (switching) return;
   const next: Theme = getTheme() === 'light' ? 'dark' : 'light';
+  const on = next === 'dark';
   pullHint?.classList.add('gone');
-  if (reducedMotion()) return setTheme(next);
+  playChain();
+  if (reducedMotion()) {
+    playLamp(on);
+    return setTheme(next);
+  }
   const actor = lamps[chosen ?? (heroVisible ? 'hero' : 'mini')];
-  if (!actor) return setTheme(next);
+  if (!actor) {
+    playLamp(on);
+    return setTheme(next);
+  }
   switching = true;
-  actor[next === 'dark' ? 'hopOn' : 'hopOff'](() => reveal(next, actor.lightOrigin()), () => { switching = false; });
+  actor[on ? 'hopOn' : 'hopOff'](() => {
+    playLamp(on);
+    reveal(next, actor.lightOrigin());
+  }, () => { switching = false; });
 }
 
 /* Pointer tracking, parallax, the evening glow, dozing and every lamp's frame. */
