@@ -87,6 +87,19 @@ stateDiagram-v2
 
 Screens have their own links, such as `/mac#approve`. There is no paywall screen: payments are parked.
 
+## Account pages
+
+`/signin` and `/account` are prototypes with sample data: sign in by email link, usage, connected Macs, data export and account deletion, plus empty, error and not-found states. Billing, invoices and cancellation are not designed yet.
+
+![Account page in light and dark](docs/account.jpg)
+
+```mermaid
+flowchart LR
+  signin["/signin"] -->|email link| account["/account"]
+  signin -->|link expired| signin
+  account --> usage[Usage] & macs[Your Macs] & data[Export or delete]
+```
+
 ## Behaviour worth keeping
 
 - **Voice first.** Hold the mic, release to run, hold again to say stop. Tapping a phrase and keyboard hold both work.
