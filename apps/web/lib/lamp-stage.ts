@@ -29,7 +29,9 @@ export function register(kind: Kind, lamp: Lamp, hint: Element | null = null) {
 export const heroVisibility = {
   subscribe(notify: () => void) {
     visibilityListeners.add(notify);
-    return () => { visibilityListeners.delete(notify); };
+    return () => {
+      visibilityListeners.delete(notify);
+    };
   },
   get: () => heroVisible,
 };
@@ -37,7 +39,9 @@ export function setHeroVisible(next: boolean) {
   heroVisible = next;
   visibilityListeners.forEach((notify) => notify());
 }
-export const setFootVisible = (next: boolean) => { footVisible = next; };
+export const setFootVisible = (next: boolean) => {
+  footVisible = next;
+};
 
 /* The footer lamp naps until you bother it. */
 export function stirFoot() {
@@ -47,11 +51,15 @@ export function stirFoot() {
 }
 export function settleFoot() {
   clearTimeout(napTimer);
-  napTimer = window.setTimeout(() => { napTimer = 0; }, 3500);
+  napTimer = window.setTimeout(() => {
+    napTimer = 0;
+  }, 3500);
 }
 
 /* Something worth looking at, which overrides the pointer for a moment. */
-export const lookAt = (target: (() => Point) | null) => { watch = target; };
+export const lookAt = (target: (() => Point) | null) => {
+  watch = target;
+};
 
 export function react(kind: 'done' | 'wide' | 'open') {
   const lamp = heroVisible ? lamps.hero : lamps.mini;
@@ -63,13 +71,27 @@ export function react(kind: 'done' | 'wide' | 'open') {
 function reveal(next: Theme, origin: Point) {
   if (reducedMotion() || !document.startViewTransition) return setTheme(next);
   const transition = document.startViewTransition(() => setTheme(next));
-  transition.ready.then(() => {
-    const r = Math.hypot(Math.max(origin.x, innerWidth - origin.x), Math.max(origin.y, innerHeight - origin.y));
-    document.documentElement.animate(
-      { clipPath: [`circle(40px at ${origin.x}px ${origin.y}px)`, `circle(${r}px at ${origin.x}px ${origin.y}px)`] },
-      { duration: 720, easing: 'cubic-bezier(.3,.55,.2,1)', pseudoElement: '::view-transition-new(root)' },
-    );
-  }).catch(() => {});
+  transition.ready
+    .then(() => {
+      const r = Math.hypot(
+        Math.max(origin.x, innerWidth - origin.x),
+        Math.max(origin.y, innerHeight - origin.y),
+      );
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(40px at ${origin.x}px ${origin.y}px)`,
+            `circle(${r}px at ${origin.x}px ${origin.y}px)`,
+          ],
+        },
+        {
+          duration: 720,
+          easing: 'cubic-bezier(.3,.55,.2,1)',
+          pseudoElement: '::view-transition-new(root)',
+        },
+      );
+    })
+    .catch(() => {});
 }
 
 export function toggleLamp(chosen?: Kind) {
@@ -88,10 +110,15 @@ export function toggleLamp(chosen?: Kind) {
     return setTheme(next);
   }
   switching = true;
-  actor[on ? 'hopOn' : 'hopOff'](() => {
-    playLamp(on);
-    reveal(next, actor.lightOrigin());
-  }, () => { switching = false; });
+  actor[on ? 'hopOn' : 'hopOff'](
+    () => {
+      playLamp(on);
+      reveal(next, actor.lightOrigin());
+    },
+    () => {
+      switching = false;
+    },
+  );
 }
 
 /* Pointer tracking, parallax, the evening glow, dozing and every lamp's frame. */
@@ -103,22 +130,50 @@ export function runStage(glow: HTMLElement) {
   let lastInput = performance.now();
   const light = { x: innerWidth * 0.6, y: innerHeight * 0.5 };
 
-  const noticed = () => { lastInput = performance.now(); lamps.hero?.wake(); };
-  addEventListener('pointermove', (e) => {
-    pointer = { x: e.clientX, y: e.clientY };
-    if (!reducedMotion()) root.style.setProperty('--px', ((e.clientX / innerWidth - 0.5) * 2).toFixed(3));
-    noticed();
-  }, { passive: true, signal });
-  addEventListener('pointerdown', (e) => { pointer = { x: e.clientX, y: e.clientY }; noticed(); }, { passive: true, signal });
+  const noticed = () => {
+    lastInput = performance.now();
+    lamps.hero?.wake();
+  };
+  addEventListener(
+    'pointermove',
+    (e) => {
+      pointer = { x: e.clientX, y: e.clientY };
+      if (!reducedMotion())
+        root.style.setProperty('--px', ((e.clientX / innerWidth - 0.5) * 2).toFixed(3));
+      noticed();
+    },
+    { passive: true, signal },
+  );
+  addEventListener(
+    'pointerdown',
+    (e) => {
+      pointer = { x: e.clientX, y: e.clientY };
+      noticed();
+    },
+    { passive: true, signal },
+  );
   addEventListener('keydown', noticed, { signal });
-  addEventListener('scroll', () => { lastInput = performance.now(); }, { passive: true, signal });
-  document.addEventListener('pointerleave', () => { pointer = null; }, { signal });
+  addEventListener(
+    'scroll',
+    () => {
+      lastInput = performance.now();
+    },
+    { passive: true, signal },
+  );
+  document.addEventListener(
+    'pointerleave',
+    () => {
+      pointer = null;
+    },
+    { signal },
+  );
 
   const heroTarget = (hero: Lamp) => {
     const at = watch ? watch() : pointer;
     if (!at) return null;
     const box = document.getElementById('heroLampBtn')?.getBoundingClientRect();
-    if (!watch && box && at.x > box.left && at.x < box.right && at.y > box.top && at.y < box.bottom) return null;
+    if (!watch && box && at.x > box.left && at.x < box.right && at.y > box.top && at.y < box.bottom)
+      return null;
     return hero.toSvg(at.x, at.y);
   };
 
@@ -141,7 +196,8 @@ export function runStage(glow: HTMLElement) {
       if (!foot.busy && !foot.dozing && !napTimer) foot.doze();
     }
     if (getTheme() === 'dark') {
-      const home = heroVisible && hero ? hero.lightOrigin() : { x: innerWidth * 0.5, y: innerHeight * 0.4 };
+      const home =
+        heroVisible && hero ? hero.lightOrigin() : { x: innerWidth * 0.5, y: innerHeight * 0.4 };
       const aim = reducedMotion() || !pointer ? home : pointer;
       const ease = 1 - Math.pow(0.002, dt);
       light.x += (aim.x - light.x) * ease;

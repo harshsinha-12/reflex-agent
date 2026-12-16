@@ -6,8 +6,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix --max-warnings 0",
+    "format": "cd ../.. && prettier --write .",
+    "format:check": "cd ../.. && prettier --check .",
     "typecheck": "tsc --noEmit",
-    "check:contrast": "node scripts/contrast.mjs"
+    "check:contrast": "node scripts/contrast.mjs",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run check:contrast",
+    "prepare": "cd ../.. && husky"
   },
   "dependencies": {
     "next": "^16.5.2",
@@ -18,6 +24,12 @@
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.2",
+    "eslint-config-prettier": "^10.2.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3",
     "typescript": "~5.9"
   }
 }

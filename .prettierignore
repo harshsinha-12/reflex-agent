@@ -1,0 +1,12 @@
+node_modules
+package-lock.json
+.next
+out
+build
+coverage
+next-env.d.ts
+*.tsbuildinfo
+docs/assets
+apps/web/docs
+# Compact hand-written CSS. Prettier would put every declaration on its own line.
+apps/web/styles

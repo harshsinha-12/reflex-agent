@@ -38,7 +38,18 @@ function shaped(peak: number, attack: number, dur: number, delay: number) {
   return { ctx: live.ctx, g, t0, t2 };
 }
 
-function tone(freq: number, peak: number, dur: number, opts: { end?: number; type?: OscillatorType; delay?: number; attack?: number; lowpass?: number } = {}) {
+function tone(
+  freq: number,
+  peak: number,
+  dur: number,
+  opts: {
+    end?: number;
+    type?: OscillatorType;
+    delay?: number;
+    attack?: number;
+    lowpass?: number;
+  } = {},
+) {
   const shape = shaped(peak, opts.attack ?? 0.005, dur, opts.delay ?? 0);
   if (!shape) return;
   const osc = shape.ctx.createOscillator();
@@ -58,7 +69,12 @@ function tone(freq: number, peak: number, dur: number, opts: { end?: number; typ
   osc.stop(shape.t2 + 0.02);
 }
 
-function noise(freq: number, peak: number, dur: number, opts: { end?: number; type?: BiquadFilterType; q?: number; delay?: number; attack?: number } = {}) {
+function noise(
+  freq: number,
+  peak: number,
+  dur: number,
+  opts: { end?: number; type?: BiquadFilterType; q?: number; delay?: number; attack?: number } = {},
+) {
   const shape = shaped(peak, opts.attack ?? 0.003, dur, opts.delay ?? 0);
   if (!shape) return;
   const { ctx } = shape;
@@ -88,7 +104,13 @@ export function playKey(index: number, hit = false) {
   tone(leaf, 0.08, 0.007, { type: 'square', attack: 0.001, lowpass: 4800 });
   tone(leaf * 0.5, 0.05, 0.01, { type: 'triangle', attack: 0.001, delay: 0.001, lowpass: 2200 });
   tone(body, 0.4, 0.06, { end: body * 0.48, type: 'sine', attack: 0.001, delay: 0.011 });
-  tone(body * 2, 0.14, 0.04, { end: body * 0.9, type: 'triangle', attack: 0.001, delay: 0.012, lowpass: 800 });
+  tone(body * 2, 0.14, 0.04, {
+    end: body * 0.9,
+    type: 'triangle',
+    attack: 0.001,
+    delay: 0.012,
+    lowpass: 800,
+  });
   noise(body * 3, 0.045, 0.03, { type: 'lowpass', q: 0.5, delay: 0.011, attack: 0.001 });
   tone(leaf * 0.84, 0.08, 0.008, { type: 'square', attack: 0.001, delay: 0.08, lowpass: 4200 });
   tone(leaf * 1.7, 0.03, 0.006, { attack: 0.001, delay: 0.081 });
@@ -143,7 +165,8 @@ export function playBlinds(closed: boolean) {
   const quick = reducedMotion();
   tone(closed ? 260 : 340, 0.06, 0.08, { end: closed ? 150 : 230, type: 'triangle' });
   const slats = quick ? 1 : 6;
-  for (let i = 0; i < slats; i++) noise(420 + i * 90, closed ? 0.075 : 0.042, 0.035, { delay: quick ? 0 : i * 0.03, q: 3.2 });
+  for (let i = 0; i < slats; i++)
+    noise(420 + i * 90, closed ? 0.075 : 0.042, 0.035, { delay: quick ? 0 : i * 0.03, q: 3.2 });
   if (closed && !quick) tone(118, 0.04, 0.1, { delay: 0.22 });
 }
 
@@ -166,9 +189,19 @@ export function playChain() {
 export function playLamp(on: boolean) {
   tone(1780, 0.04, 0.02, { attack: 0.001 });
   tone(2710, 0.018, 0.014, { attack: 0.001 });
-  tone(on ? 2400 : 1900, 0.11, 0.006, { type: 'square', attack: 0.001, delay: 0.01, lowpass: 5000 });
+  tone(on ? 2400 : 1900, 0.11, 0.006, {
+    type: 'square',
+    attack: 0.001,
+    delay: 0.01,
+    lowpass: 5000,
+  });
   noise(on ? 1400 : 900, 0.18, 0.022, { q: 1.3, attack: 0.001, delay: 0.012 });
-  tone(on ? 210 : 148, 0.3, 0.04, { end: on ? 150 : 108, type: 'sine', attack: 0.001, delay: 0.012 });
+  tone(on ? 210 : 148, 0.3, 0.04, {
+    end: on ? 150 : 108,
+    type: 'sine',
+    attack: 0.001,
+    delay: 0.012,
+  });
   if (on) noise(420, 0.06, 0.2, { end: 200, type: 'lowpass', q: 0.6, attack: 0.04, delay: 0.03 });
   else tone(1480, 0.028, 0.018, { attack: 0.001, delay: 0.055 });
 }

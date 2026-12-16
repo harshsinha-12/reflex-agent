@@ -9,7 +9,13 @@ type Props<T extends string> = {
 };
 
 /* A radio group: one tab stop, arrow keys move the choice. */
-export function Segmented<T extends string>({ label, options, value, onChange, className }: Props<T>) {
+export function Segmented<T extends string>({
+  label,
+  options,
+  value,
+  onChange,
+  className,
+}: Props<T>) {
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 
   const arrows = (index: number) => (e: KeyboardEvent) => {
@@ -22,9 +28,25 @@ export function Segmented<T extends string>({ label, options, value, onChange, c
   };
 
   return (
-    <div className={className ? `segmented ${className}` : 'segmented'} role="radiogroup" aria-label={label}>
+    <div
+      className={className ? `segmented ${className}` : 'segmented'}
+      role="radiogroup"
+      aria-label={label}
+    >
       {options.map((option, i) => (
-        <button key={option.value} ref={(element) => { buttons.current[i] = element; }} type="button" role="radio" data-value={option.value} aria-checked={value === option.value} tabIndex={value === option.value ? 0 : -1} onClick={() => onChange(option.value)} onKeyDown={arrows(i)}>
+        <button
+          key={option.value}
+          ref={(element) => {
+            buttons.current[i] = element;
+          }}
+          type="button"
+          role="radio"
+          data-value={option.value}
+          aria-checked={value === option.value}
+          tabIndex={value === option.value ? 0 : -1}
+          onClick={() => onChange(option.value)}
+          onKeyDown={arrows(i)}
+        >
           {option.label}
         </button>
       ))}

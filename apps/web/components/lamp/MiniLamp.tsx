@@ -16,7 +16,15 @@ export function MiniLamp() {
   }, []);
 
   return (
-    <button type="button" className="mini-lamp" id="miniLampBtn" role="switch" aria-checked={dark} aria-label="Lamp-lit dark mode" onClick={() => toggleLamp('mini')}>
+    <button
+      type="button"
+      className="mini-lamp"
+      id="miniLampBtn"
+      role="switch"
+      aria-checked={dark}
+      aria-label="Lamp-lit dark mode"
+      onClick={() => toggleLamp('mini')}
+    >
       <svg ref={svg} id="miniLamp" viewBox="56 98 214 314" aria-hidden="true" focusable="false" />
     </button>
   );

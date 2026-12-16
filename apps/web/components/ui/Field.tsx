@@ -10,8 +10,15 @@ export function Field({ label, error, id, ...input }: Props) {
   return (
     <div className="field">
       <label htmlFor={inputId}>{label}</label>
-      <input {...input} id={inputId} aria-describedby={errorId} aria-invalid={error ? true : undefined} />
-      <p className="err" id={errorId} role="alert" hidden={!error}>{error}</p>
+      <input
+        {...input}
+        id={inputId}
+        aria-describedby={errorId}
+        aria-invalid={error ? true : undefined}
+      />
+      <p className="err" id={errorId} role="alert" hidden={!error}>
+        {error}
+      </p>
     </div>
   );
 }

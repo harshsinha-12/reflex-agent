@@ -14,12 +14,33 @@ import { Window } from './Window';
 export function Menu({ go }: { go: Go }) {
   return (
     <nav className="m-dropdown" aria-label="Reflex menu">
-      <p><b>Ready</b><span>Hold <kbd className="kbd">⌥</kbd> <kbd className="kbd">space</kbd> to talk</span></p>
+      <p>
+        <b>Ready</b>
+        <span>
+          Hold <kbd className="kbd">⌥</kbd> <kbd className="kbd">space</kbd> to talk
+        </span>
+      </p>
       <ul>
-        <li><button type="button" onClick={() => go('talk')}>Talk</button></li>
-        <li><button type="button" onClick={() => go('history')}>History</button></li>
-        <li><button type="button" onClick={() => go('skills')}>Skills</button></li>
-        <li><button type="button" onClick={() => go('settings')}>Settings</button></li>
+        <li>
+          <button type="button" onClick={() => go('talk')}>
+            Talk
+          </button>
+        </li>
+        <li>
+          <button type="button" onClick={() => go('history')}>
+            History
+          </button>
+        </li>
+        <li>
+          <button type="button" onClick={() => go('skills')}>
+            Skills
+          </button>
+        </li>
+        <li>
+          <button type="button" onClick={() => go('settings')}>
+            Settings
+          </button>
+        </li>
       </ul>
     </nav>
   );
@@ -54,14 +75,42 @@ export function Talk({ go }: { go: Go }) {
 
   return (
     <div className="m-overlay">
-      <TalkBar said={words ? all.slice(0, words).join(' ') : 'Say something.'} hint={held ? (words >= all.length ? 'Let go to run' : 'Listening, keep holding') : 'Hold to talk'} listening={held} held={held} running={false} onPress={() => { setWords(0); setHeld(true); }} onRelease={release} onBareClick={() => go('working', true)} onStop={() => go('stopped')} />
+      <TalkBar
+        said={words ? all.slice(0, words).join(' ') : 'Say something.'}
+        hint={
+          held
+            ? words >= all.length
+              ? 'Let go to run'
+              : 'Listening, keep holding'
+            : 'Hold to talk'
+        }
+        listening={held}
+        held={held}
+        running={false}
+        onPress={() => {
+          setWords(0);
+          setHeld(true);
+        }}
+        onRelease={release}
+        onBareClick={() => go('working', true)}
+        onStop={() => go('stopped')}
+      />
       {typing ? (
         <form className="m-type" onSubmit={run}>
-          <Field label="What should Reflex do?" value={text} onChange={(e) => setText(e.target.value)} autoFocus />
-          <Button size="small" type="submit">Run</Button>
+          <Field
+            label="What should Reflex do?"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            autoFocus
+          />
+          <Button size="small" type="submit">
+            Run
+          </Button>
         </form>
       ) : (
-        <button type="button" className="m-link" onClick={() => setTyping(true)}>Type instead</button>
+        <button type="button" className="m-link" onClick={() => setTyping(true)}>
+          Type instead
+        </button>
       )}
     </div>
   );
@@ -74,7 +123,9 @@ const plan = (planning: Step['state'], moving: Step['state'], moved: string): St
 ];
 
 const StopButton = ({ onClick }: { onClick: () => void }) => (
-  <button type="button" className="stop" onClick={onClick}>Stop <kbd>esc</kbd></button>
+  <button type="button" className="stop" onClick={onClick}>
+    Stop <kbd>esc</kbd>
+  </button>
 );
 
 /* A screen reached by using the prototype moves on by itself. One picked from the list stays. */
@@ -90,9 +141,15 @@ export function Working({ go, live }: { go: Go; live: boolean }) {
   useNext(go, 'approve', live);
   return (
     <aside className="m-task" aria-label="Current task">
-      <header><h2>Tidy my Downloads</h2><Status kind="running" /></header>
+      <header>
+        <h2>Tidy my Downloads</h2>
+        <Status kind="running" />
+      </header>
       <Steps steps={plan('now', 'next', 'after you approve')} />
-      <footer><p className="m-small">Reflex can see Finder only.</p><StopButton onClick={() => go('unchanged')} /></footer>
+      <footer>
+        <p className="m-small">Reflex can see Finder only.</p>
+        <StopButton onClick={() => go('unchanged')} />
+      </footer>
     </aside>
   );
 }
@@ -100,10 +157,25 @@ export function Working({ go, live }: { go: Go; live: boolean }) {
 export function Approve({ go }: { go: Go }) {
   return (
     <aside className="m-task" aria-label="Current task">
-      <header><h2>Tidy my Downloads</h2><Status kind="waiting" /></header>
+      <header>
+        <h2>Tidy my Downloads</h2>
+        <Status kind="waiting" />
+      </header>
       <Steps steps={plan('done', 'next', 'needs your approval')} />
-      <Approval question="Move 9 files into 3 folders?" changes={['invoice-oct.pdf to Receipts', 'IMG_2041.heic to Photos', 'setup.dmg to Installers', 'and 6 more']} onAnswer={(yes) => go(yes ? 'moving' : 'unchanged', yes)} />
-      <footer><p className="m-small">Click or press a key. Voice can&apos;t approve.</p><StopButton onClick={() => go('unchanged')} /></footer>
+      <Approval
+        question="Move 9 files into 3 folders?"
+        changes={[
+          'invoice-oct.pdf to Receipts',
+          'IMG_2041.heic to Photos',
+          'setup.dmg to Installers',
+          'and 6 more',
+        ]}
+        onAnswer={(yes) => go(yes ? 'moving' : 'unchanged', yes)}
+      />
+      <footer>
+        <p className="m-small">Click or press a key. Voice can&apos;t approve.</p>
+        <StopButton onClick={() => go('unchanged')} />
+      </footer>
     </aside>
   );
 }
@@ -112,9 +184,15 @@ export function Moving({ go, live }: { go: Go; live: boolean }) {
   useNext(go, 'done', live);
   return (
     <aside className="m-task" aria-label="Current task">
-      <header><h2>Tidy my Downloads</h2><Status kind="running" /></header>
+      <header>
+        <h2>Tidy my Downloads</h2>
+        <Status kind="running" />
+      </header>
       <Steps steps={plan('done', 'now', '4 of 9')} />
-      <footer><p className="m-small">Hold to talk and say stop, or press esc.</p><StopButton onClick={() => go('stopped')} /></footer>
+      <footer>
+        <p className="m-small">Hold to talk and say stop, or press esc.</p>
+        <StopButton onClick={() => go('stopped')} />
+      </footer>
     </aside>
   );
 }
@@ -123,12 +201,17 @@ export function Moving({ go, live }: { go: Go; live: boolean }) {
 export function Stopped({ go }: { go: Go }) {
   return (
     <aside className="m-task" aria-label="Current task">
-      <header><h2>Tidy my Downloads</h2><Status kind="cancelled" /></header>
+      <header>
+        <h2>Tidy my Downloads</h2>
+        <Status kind="cancelled" />
+      </header>
       <Steps steps={plan('done', 'halted', '4 of 9 had already moved')} />
       <p>Nothing else will run.</p>
       <Rows label="Already done">
         <Row title="4 files moved" detail="They stay where they are until you say so">
-          <Button size="small" variant="ghost" onClick={() => go('history')}>Show them</Button>
+          <Button size="small" variant="ghost" onClick={() => go('history')}>
+            Show them
+          </Button>
         </Row>
       </Rows>
     </aside>
@@ -139,9 +222,16 @@ export function Stopped({ go }: { go: Go }) {
 export function Unchanged({ go }: { go: Go }) {
   return (
     <aside className="m-task" aria-label="Current task">
-      <header><h2>Tidy my Downloads</h2><Status kind="cancelled" /></header>
+      <header>
+        <h2>Tidy my Downloads</h2>
+        <Status kind="cancelled" />
+      </header>
       <p>Nothing was changed. All 9 files are where they were.</p>
-      <footer><Button size="small" variant="ghost" onClick={() => go('talk')}>Ask again</Button></footer>
+      <footer>
+        <Button size="small" variant="ghost" onClick={() => go('talk')}>
+          Ask again
+        </Button>
+      </footer>
     </aside>
   );
 }
@@ -149,13 +239,23 @@ export function Unchanged({ go }: { go: Go }) {
 export function Send() {
   const [sent, setSent] = useState<boolean | null>(null);
   return (
-    <Window title="Before sending" footer={<p className="m-small">Sends, purchases, permanent deletes and password changes always ask.</p>}>
+    <Window
+      title="Before sending"
+      footer={
+        <p className="m-small">
+          Sends, purchases, permanent deletes and password changes always ask.
+        </p>
+      }
+    >
       {sent === null ? (
         <Approval question="Send this email to 2 people?" confirmLabel="Send" onAnswer={setSent}>
           <dl className="m-mail">
-            <dt>To</dt><dd>priya@example.com, sam@example.com</dd>
-            <dt>Subject</dt><dd>Notes from Tuesday</dd>
-            <dt>Message</dt><dd>Here are the notes we agreed to share. Tell me if I missed anything.</dd>
+            <dt>To</dt>
+            <dd>priya@example.com, sam@example.com</dd>
+            <dt>Subject</dt>
+            <dd>Notes from Tuesday</dd>
+            <dt>Message</dt>
+            <dd>Here are the notes we agreed to share. Tell me if I missed anything.</dd>
           </dl>
           <p className="m-warn">This can&apos;t be undone.</p>
         </Approval>
@@ -173,11 +273,20 @@ export function Done({ go }: { go: Go }) {
   const [saved, setSaved] = useState(false);
   return (
     <aside className="m-task" aria-label="Current task">
-      <header><h2>Tidy my Downloads</h2><Status kind="verified" /></header>
+      <header>
+        <h2>Tidy my Downloads</h2>
+        <Status kind="verified" />
+      </header>
       <p>Moved 9 files and checked each one. Nothing was deleted.</p>
       <footer>
-        <Button size="small" variant="ghost" disabled={saved} onClick={() => setSaved(true)}>{saved ? 'Saved' : 'Save as skill'}</Button>
-        {saved && <button type="button" className="m-link" onClick={() => go('review')}>Review it</button>}
+        <Button size="small" variant="ghost" disabled={saved} onClick={() => setSaved(true)}>
+          {saved ? 'Saved' : 'Save as skill'}
+        </Button>
+        {saved && (
+          <button type="button" className="m-link" onClick={() => go('review')}>
+            Review it
+          </button>
+        )}
       </footer>
     </aside>
   );

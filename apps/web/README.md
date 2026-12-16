@@ -6,20 +6,25 @@ Reflex itself is pre-implementation. The demo on this page is scripted: it uses 
 
 ![Landing page in light theme](docs/landing-light.jpg)
 
-| Lamp-lit dark theme | Voice demo asking for approval |
-| --- | --- |
+| Lamp-lit dark theme                  | Voice demo asking for approval  |
+| ------------------------------------ | ------------------------------- |
 | ![Dark theme](docs/landing-dark.jpg) | ![Demo](docs/demo-approval.jpg) |
 
 ## Run it
 
 ```bash
 cd apps/web
-npm install
-npm run dev        # http://localhost:3000
+npm install              # also installs the git pre-commit hook for this repo
+npm run dev              # http://localhost:3000
+npm run check            # typecheck, lint, format, and contrast
 npm run typecheck
+npm run lint
+npm run format
 npm run check:contrast   # colour pairs against WCAG AA, both themes
-npm run build      # fetches the two Google Fonts at build time
+npm run build            # fetches the two Google Fonts at build time
 ```
+
+Commits run Prettier and ESLint on staged files, then the typecheck. `npm run format` writes the whole repo, not only this app. Stylesheets are left as written.
 
 ## How it fits together
 
@@ -40,15 +45,15 @@ flowchart LR
   hook -. reactions .-> stage
 ```
 
-| Path | What lives there |
-| --- | --- |
-| `components/demo/` | Hold to talk, the plan, approvals and Stop |
-| `components/lamp/` | The three lamp switches |
-| `lib/lamp.ts` | Flex, the desk lamp: springs, hop timelines, pull chain |
-| `lib/sky.ts` | The landscape and paper grain, painted on canvas |
-| `components/ui/` | Shared components, used by the page and the gallery |
-| `styles/tokens.css` | Colour, type, space and shape, for both themes |
-| `styles/` | Plain CSS. `ui.css` holds the components, the rest is per section |
+| Path                | What lives there                                                  |
+| ------------------- | ----------------------------------------------------------------- |
+| `components/demo/`  | Hold to talk, the plan, approvals and Stop                        |
+| `components/lamp/`  | The three lamp switches                                           |
+| `lib/lamp.ts`       | Flex, the desk lamp: springs, hop timelines, pull chain           |
+| `lib/sky.ts`        | The landscape and paper grain, painted on canvas                  |
+| `components/ui/`    | Shared components, used by the page and the gallery               |
+| `styles/tokens.css` | Colour, type, space and shape, for both themes                    |
+| `styles/`           | Plain CSS. `ui.css` holds the components, the rest is per section |
 
 React owns what the page says. The lamp and the landscape are imperative classes driven through refs, because they redraw every frame or paint pixels.
 

@@ -5,19 +5,46 @@ import type { Step } from '@/components/ui/Steps';
 import { react } from '@/lib/lamp-stage';
 import { reducedMotion } from '@/lib/motion';
 import { playListen, playMiss, playSend, playStop } from '@/lib/sounds';
-import { EMPTY_SCENE, ORDER, TASKS, type Scene, type Task, type TaskContext, type TaskKey } from './tasks';
+import {
+  EMPTY_SCENE,
+  ORDER,
+  TASKS,
+  type Scene,
+  type Task,
+  type TaskContext,
+  type TaskKey,
+} from './tasks';
 
-type Run = { key: TaskKey; task: Task; controller: AbortController; done: string[]; partial: string; phase: 'listening' | 'working' };
-type Press = { interrupt: true } | { interrupt: false; run: Run; release: () => void; heard: boolean };
+type Run = {
+  key: TaskKey;
+  task: Task;
+  controller: AbortController;
+  done: string[];
+  partial: string;
+  phase: 'listening' | 'working';
+};
+type Press =
+  { interrupt: true } | { interrupt: false; run: Run; release: () => void; heard: boolean };
 
 const stopped = () => new DOMException('stopped', 'AbortError');
-const ignoreStop = (error: Error) => { if (error.name !== 'AbortError') throw error; };
+const ignoreStop = (error: Error) => {
+  if (error.name !== 'AbortError') throw error;
+};
 
 function sleep(ms: number, signal: AbortSignal) {
   return new Promise<void>((resolve, reject) => {
     if (signal.aborted) return reject(stopped());
-    const stop = () => { clearTimeout(id); reject(stopped()); };
-    const id = setTimeout(() => { signal.removeEventListener('abort', stop); resolve(); }, reducedMotion() ? Math.min(ms, 160) : ms);
+    const stop = () => {
+      clearTimeout(id);
+      reject(stopped());
+    };
+    const id = setTimeout(
+      () => {
+        signal.removeEventListener('abort', stop);
+        resolve();
+      },
+      reducedMotion() ? Math.min(ms, 160) : ms,
+    );
     signal.addEventListener('abort', stop, { once: true });
   });
 }
@@ -29,7 +56,9 @@ export function useVoiceDemo() {
   const [scene, setScene] = useState<Scene>(EMPTY_SCENE);
   const [steps, setSteps] = useState<Step[]>([]);
   const [approval, setApproval] = useState<{ text: string; list: string[] } | null>(null);
-  const [result, setResult] = useState<{ text: string; skill?: string; saved: boolean } | null>(null);
+  const [result, setResult] = useState<{ text: string; skill?: string; saved: boolean } | null>(
+    null,
+  );
   const [skills, setSkills] = useState<string[]>([]);
   const [said, setSaid] = useState('Say something.');
   const [listening, setListening] = useState(false);
@@ -60,7 +89,8 @@ export function useVoiceDemo() {
   function contextFor(run: Run): TaskContext {
     const { signal } = run.controller;
     const titles = new Map<number, string>();
-    const update = (id: number, patch: Partial<Step>) => setSteps((all) => all.map((s) => (s.id === id ? { ...s, ...patch } : s)));
+    const update = (id: number, patch: Partial<Step>) =>
+      setSteps((all) => all.map((s) => (s.id === id ? { ...s, ...patch } : s)));
     const context: TaskContext = {
       wait: (ms) => sleep(ms, signal),
       addStep(title, detail) {
@@ -82,7 +112,9 @@ export function useVoiceDemo() {
         context.finishStep(id);
       },
       show: (patch) => setScene((current) => ({ ...current, ...patch })),
-      partial: (text) => { run.partial = text; },
+      partial: (text) => {
+        run.partial = text;
+      },
     };
     return context;
   }
@@ -90,7 +122,14 @@ export function useVoiceDemo() {
   function prepare(key: TaskKey) {
     runRef.current?.controller.abort();
     const task = TASKS[key];
-    const run: Run = { key, task, controller: new AbortController(), done: [], partial: '', phase: 'listening' };
+    const run: Run = {
+      key,
+      task,
+      controller: new AbortController(),
+      done: [],
+      partial: '',
+      phase: 'listening',
+    };
     runRef.current = run;
     turnRef.current = ORDER.indexOf(key) + 1;
     setCued(key);
@@ -119,20 +158,40 @@ export function useVoiceDemo() {
 
   function ask(question: { text: string; list: string[] }, signal: AbortSignal) {
     return new Promise<boolean>((resolve, reject) => {
-      const close = () => { setApproval(null); answerRef.current = null; };
-      answerRef.current = (yes) => { close(); resolve(yes); };
-      signal.addEventListener('abort', () => { close(); reject(stopped()); }, { once: true });
+      const close = () => {
+        setApproval(null);
+        answerRef.current = null;
+      };
+      answerRef.current = (yes) => {
+        close();
+        resolve(yes);
+      };
+      signal.addEventListener(
+        'abort',
+        () => {
+          close();
+          reject(stopped());
+        },
+        { once: true },
+      );
       setApproval(question);
       setAnnouncement(`Approval needed. ${question.text}`);
     });
   }
 
   async function execute(run: Run) {
-    const { task, controller: { signal } } = run;
+    const {
+      task,
+      controller: { signal },
+    } = run;
     if (signal.aborted) return;
     run.phase = 'working';
     // Short laptop screens: bring the whole pretend Mac above the talk bar before anything moves.
-    if (innerWidth > 900) voiceRef.current?.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
+    if (innerWidth > 900)
+      voiceRef.current?.scrollIntoView({
+        block: 'nearest',
+        behavior: reducedMotion() ? 'auto' : 'smooth',
+      });
     setListening(false);
     react('open');
     setMicLabel('Hold to say stop');
@@ -170,7 +229,10 @@ export function useVoiceDemo() {
     playListen();
     const run = prepare(key);
     setMicLabel('Listening...');
-    listen(run).then(() => sleep(250, run.controller.signal)).then(() => execute(run)).catch(ignoreStop);
+    listen(run)
+      .then(() => sleep(250, run.controller.signal))
+      .then(() => execute(run))
+      .catch(ignoreStop);
   }
 
   function stop() {
@@ -186,7 +248,9 @@ export function useVoiceDemo() {
     setRunning(false);
     report('Stopped');
     react('open');
-    const ran = run.partial || (run.done.length ? `Already done: ${run.done.join(', ')}.` : 'Nothing had run yet.');
+    const ran =
+      run.partial ||
+      (run.done.length ? `Already done: ${run.done.join(', ')}.` : 'Nothing had run yet.');
     showResult(`Stopped. Nothing else will run. ${ran}`);
   }
 
@@ -203,12 +267,18 @@ export function useVoiceDemo() {
     playListen();
     const run = prepare(nextKey());
     let release = () => {};
-    const released = new Promise<void>((resolve) => { release = resolve; });
+    const released = new Promise<void>((resolve) => {
+      release = resolve;
+    });
     const press: Press = { interrupt: false, run, release, heard: false };
     pressRef.current = press;
     setMicLabel('Listening, keep holding');
     listen(run)
-      .then(() => { press.heard = true; setMicLabel('Let go to run'); return released; })
+      .then(() => {
+        press.heard = true;
+        setMicLabel('Let go to run');
+        return released;
+      })
       .then(() => execute(run))
       .catch(ignoreStop);
   }
@@ -255,14 +325,35 @@ export function useVoiceDemo() {
       removeEventListener('keydown', escape);
       runRef.current?.controller.abort();
     };
-    // stop() only touches refs and state setters, so the first copy stays valid.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- stop() only touches refs and state setters, so the first copy stays valid
   }, []);
 
   return {
-    view, scene, steps, approval, result, skills, said, listening, micLabel, held, status, app, pressed, cued, running, announcement,
+    view,
+    scene,
+    steps,
+    approval,
+    result,
+    skills,
+    said,
+    listening,
+    micLabel,
+    held,
+    status,
+    app,
+    pressed,
+    cued,
+    running,
+    announcement,
     voiceRef,
-    start, stop, save, micDown, micUp,
+    start,
+    stop,
+    save,
+    micDown,
+    micUp,
     answer: (yes: boolean) => answerRef.current?.(yes),
-    heardNext: () => { if (!pressRef.current) start(nextKey()); },
+    heardNext: () => {
+      if (!pressRef.current) start(nextKey());
+    },
   };
 }

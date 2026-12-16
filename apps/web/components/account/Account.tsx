@@ -10,7 +10,11 @@ import { Row, Rows } from '@/components/ui/Row';
 import { Segmented } from '@/components/ui/Segmented';
 import { Shell } from './Shell';
 
-const PREVIEW = [{ value: 'used', label: 'In use' }, { value: 'new', label: 'New' }, { value: 'error', label: 'Load error' }] as const;
+const PREVIEW = [
+  { value: 'used', label: 'In use' },
+  { value: 'new', label: 'New' },
+  { value: 'error', label: 'Load error' },
+] as const;
 type Preview = (typeof PREVIEW)[number]['value'];
 
 const MACS = [
@@ -32,7 +36,9 @@ export function Account() {
         <div className="w-card w-stack" role="status">
           <h1>Account deleted.</h1>
           <p className="w-small">This is a prototype, so nothing was deleted.</p>
-          <Button variant="ghost" onClick={() => setDeleted(false)}>Go back</Button>
+          <Button variant="ghost" onClick={() => setDeleted(false)}>
+            Go back
+          </Button>
         </div>
       </Shell>
     );
@@ -49,8 +55,15 @@ export function Account() {
       <section aria-labelledby="who">
         <h2 id="who">Plan</h2>
         <Rows>
-          <Row title="you@example.com" detail="Signed in with an email link"><Link className="btn ghost small" href="/signin">Sign out</Link></Row>
-          <Row title="Pro" detail="Early access. Billing is not set up yet, so you are not charged." />
+          <Row title="you@example.com" detail="Signed in with an email link">
+            <Link className="btn ghost small" href="/signin">
+              Sign out
+            </Link>
+          </Row>
+          <Row
+            title="Pro"
+            detail="Early access. Billing is not set up yet, so you are not charged."
+          />
         </Rows>
       </section>
 
@@ -63,22 +76,50 @@ export function Account() {
           </>
         )}
         {preview === 'new' && (
-          <EmptyState title="Nothing used yet" action={<Link className="btn primary small" href="/mac#talk">See how to talk to Reflex</Link>}>Your first task shows up here.</EmptyState>
+          <EmptyState
+            title="Nothing used yet"
+            action={
+              <Link className="btn primary small" href="/mac#talk">
+                See how to talk to Reflex
+              </Link>
+            }
+          >
+            Your first task shows up here.
+          </EmptyState>
         )}
         {preview === 'error' && (
-          <Notice tone="error" title="Couldn't load your usage" action={<Button size="small" variant="ghost" onClick={() => setPreview('used')}>Try again</Button>}>Your tasks are not affected.</Notice>
+          <Notice
+            tone="error"
+            title="Couldn't load your usage"
+            action={
+              <Button size="small" variant="ghost" onClick={() => setPreview('used')}>
+                Try again
+              </Button>
+            }
+          >
+            Your tasks are not affected.
+          </Notice>
         )}
       </section>
 
       <section aria-labelledby="macs">
         <h2 id="macs">Your Macs</h2>
         {preview === 'new' || !macs.length ? (
-          <EmptyState title="No Macs connected">Open Reflex on a Mac and sign in with this email.</EmptyState>
+          <EmptyState title="No Macs connected">
+            Open Reflex on a Mac and sign in with this email.
+          </EmptyState>
         ) : (
           <Rows>
             {macs.map((mac) => (
               <Row key={mac.name} title={mac.name} detail={mac.detail}>
-                <Button size="small" variant="ghost" aria-label={`Sign out ${mac.name}`} onClick={() => setMacs((all) => all.filter((m) => m !== mac))}>Sign out</Button>
+                <Button
+                  size="small"
+                  variant="ghost"
+                  aria-label={`Sign out ${mac.name}`}
+                  onClick={() => setMacs((all) => all.filter((m) => m !== mac))}
+                >
+                  Sign out
+                </Button>
               </Row>
             ))}
           </Rows>
@@ -88,11 +129,30 @@ export function Account() {
       <section aria-labelledby="data">
         <h2 id="data">Your data</h2>
         <Rows>
-          <Row title="Download my data" detail={exported ? 'We would email you a file. Nothing was sent from this prototype.' : 'Your account and usage. Screen and audio are never stored.'}>
-            <Button size="small" variant="ghost" disabled={exported} onClick={() => setExported(true)}>{exported ? 'Requested' : 'Request'}</Button>
+          <Row
+            title="Download my data"
+            detail={
+              exported
+                ? 'We would email you a file. Nothing was sent from this prototype.'
+                : 'Your account and usage. Screen and audio are never stored.'
+            }
+          >
+            <Button
+              size="small"
+              variant="ghost"
+              disabled={exported}
+              onClick={() => setExported(true)}
+            >
+              {exported ? 'Requested' : 'Request'}
+            </Button>
           </Row>
-          <Row title="Delete account" detail="Removes your account and usage. History on your Mac stays there.">
-            <Button size="small" variant="ghost" onClick={() => confirm.current?.showModal()}>Delete</Button>
+          <Row
+            title="Delete account"
+            detail="Removes your account and usage. History on your Mac stays there."
+          >
+            <Button size="small" variant="ghost" onClick={() => confirm.current?.showModal()}>
+              Delete
+            </Button>
           </Row>
         </Rows>
       </section>
@@ -101,8 +161,17 @@ export function Account() {
         <h2 id="confirm-title">Delete your account?</h2>
         <p>This can&apos;t be undone.</p>
         <div className="w-actions">
-          <Button variant="ghost" onClick={() => confirm.current?.close()}>Keep it</Button>
-          <Button onClick={() => { confirm.current?.close(); setDeleted(true); }}>Delete account</Button>
+          <Button variant="ghost" onClick={() => confirm.current?.close()}>
+            Keep it
+          </Button>
+          <Button
+            onClick={() => {
+              confirm.current?.close();
+              setDeleted(true);
+            }}
+          >
+            Delete account
+          </Button>
         </div>
       </dialog>
     </Shell>

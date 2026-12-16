@@ -18,7 +18,18 @@ type Props = {
 const isPressKey = (e: KeyboardEvent) => e.key === ' ' || e.key === 'Enter';
 
 /* Hold to talk, let go to run. Stop sits beside the mic while something is running. */
-export function TalkBar({ said, hint, listening, held, running, onPress, onRelease, onBareClick, onStop, idPrefix }: Props) {
+export function TalkBar({
+  said,
+  hint,
+  listening,
+  held,
+  running,
+  onPress,
+  onRelease,
+  onBareClick,
+  onStop,
+  idPrefix,
+}: Props) {
   const generated = useId();
   const id = (name: string) => `${idPrefix ?? generated}${name}`;
   return (
@@ -48,18 +59,27 @@ export function TalkBar({ said, hint, listening, held, running, onPress, onRelea
           onRelease();
         }}
         onContextMenu={(e) => e.preventDefault()}
-        onClick={(e) => { if (e.detail === 0) onBareClick(); }}
+        onClick={(e) => {
+          if (e.detail === 0) onBareClick();
+        }}
       >
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5" /></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="9" y="2.5" width="6" height="12" rx="3" />
+          <path d="M5 11a7 7 0 0 0 14 0M12 18v3.5" />
+        </svg>
       </button>
       <p id={id('said')}>{said}</p>
       <div className="hearing">
         <span className={listening ? 'wave on' : 'wave'} id={id('wave')} aria-hidden="true">
-          {Array.from({ length: 9 }, (_, i) => <i key={i} />)}
+          {Array.from({ length: 9 }, (_, i) => (
+            <i key={i} />
+          ))}
         </span>
         <span id={id('micLabel')}>{hint}</span>
       </div>
-      <button type="button" className="stop" id={id('stop')} disabled={!running} onClick={onStop}>Stop <kbd>esc</kbd></button>
+      <button type="button" className="stop" id={id('stop')} disabled={!running} onClick={onStop}>
+        Stop <kbd>esc</kbd>
+      </button>
     </div>
   );
 }
