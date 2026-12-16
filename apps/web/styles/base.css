@@ -38,10 +38,11 @@ a { color: inherit; }
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; gap: 28px;
   height: 68px; padding-inline: max(24px, (100% - 1180px) / 2);
+  background: var(--paper) var(--grain, none);
   border-bottom: 1px solid transparent;
-  transition: background-color .3s, border-color .3s;
+  transition: border-color .3s;
 }
-.nav.scrolled { background: color-mix(in srgb, var(--paper) 88%, transparent); border-color: var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.nav.scrolled { border-color: var(--line); }
 .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 640; font-size: 19px; letter-spacing: -0.02em; text-decoration: none; }
 .brand i { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); }
 .nav nav { display: flex; gap: 26px; font-size: 15px; color: var(--ink-2); margin-left: 16px; }

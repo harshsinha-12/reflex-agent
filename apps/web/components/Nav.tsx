@@ -4,7 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import { heroVisibility } from '@/lib/lamp-stage';
 import { MiniLamp } from './lamp/MiniLamp';
 
-/* Clear over the sky, frosted once you scroll. The mini lamp appears when the big one leaves view. */
+/* Solid paper, so the sky never shows through. A hairline appears once you scroll, and the mini lamp when the big one leaves view. */
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const heroVisible = useSyncExternalStore(heroVisibility.subscribe, heroVisibility.get, () => true);
