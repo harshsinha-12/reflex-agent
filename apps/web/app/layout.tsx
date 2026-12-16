@@ -3,6 +3,7 @@ import { Geist, Instrument_Serif } from 'next/font/google';
 import { themeBootScript } from '@/lib/theme-boot';
 import '@/styles/base.css';
 import '@/styles/hero.css';
+import '@/styles/lamp.css';
 import '@/styles/responsive.css';
 
 const serif = Instrument_Serif({ weight: '400', style: ['normal', 'italic'], subsets: ['latin', 'latin-ext'], variable: '--font-serif' });
