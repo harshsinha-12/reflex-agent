@@ -26,37 +26,32 @@ flowchart LR
 
 ## Components
 
-| Component | Does |
-| --- | --- |
-| Key intake | Detects the provider, makes one test call, lists the models |
-| Provider registry | Holds each provider's base URL, adapter and auth style |
-| Capability matrix | Records what each model can do |
-| Common format | One shape for messages, tool calls, streaming and usage |
-| Router policy | Picks a model that meets the tier's minimum bar |
-| Fallback | Retries only calls that are safe to repeat |
-| Cancellation | Aborts a stream the moment Stop is pressed |
-| Metering | Counts tokens and audio time, estimates cost, applies caps |
+| Component         | Does                                                        |
+| ----------------- | ----------------------------------------------------------- |
+| Key intake        | Detects the provider, makes one test call, lists the models |
+| Provider registry | Holds each provider's base URL, adapter and auth style      |
+| Capability matrix | Records what each model can do                              |
+| Common format     | One shape for messages, tool calls, streaming and usage     |
+| Router policy     | Picks a model that meets the tier's minimum bar             |
+| Fallback          | Retries only calls that are safe to repeat                  |
+| Cancellation      | Aborts a stream the moment Stop is pressed                  |
+| Metering          | Counts tokens and audio time, estimates cost, applies caps  |
 
 ## Capability matrix
 
 ```ts
 type Capability =
-  | "tools"
-  | "streaming"
-  | "structured_output"
-  | "vision"
-  | "computer_use"
-  | "realtime";
+  'tools' | 'streaming' | 'structured_output' | 'vision' | 'computer_use' | 'realtime';
 
 type ModelInfo = {
   provider: string;
   model: string;
   capabilities: Capability[];
-  status: "allowlisted" | "untested";
+  status: 'allowlisted' | 'untested';
 };
 
 type TierRequirement = {
-  tier: "intent" | "planner" | "reader" | "grounding" | "voice" | "compiler";
+  tier: 'intent' | 'planner' | 'reader' | 'grounding' | 'voice' | 'compiler';
   needs: Capability[];
 };
 ```
@@ -94,21 +89,21 @@ The final schema is written in `packages/protocol`.
 
 The host opens the realtime connection with a short-lived token, so audio never passes through our servers.
 
-| Setup | Who issues the token |
-| --- | --- |
+| Setup    | Who issues the token                               |
+| -------- | -------------------------------------------------- |
 | Your key | The provider, requested by the gateway on your Mac |
-| Pro | Our cloud. It never relays the audio |
+| Pro      | Our cloud. It never relays the audio               |
 
 Voice is realtime only in v1. A key without realtime access (for example Groq or OpenRouter) means no voice, and typed commands still work. The app says so plainly.
 
 ## Adapters
 
-| Order | Adapter | Covers |
-| --- | --- | --- |
-| 1 | OpenAI | Responses API and Realtime |
-| 2 | OpenAI-compatible | OpenRouter, Groq, Together, Ollama, LM Studio, Gemini's compatible endpoint |
-| Later | Gemini native | |
-| Later | Anthropic native | |
+| Order | Adapter           | Covers                                                                      |
+| ----- | ----------------- | --------------------------------------------------------------------------- |
+| 1     | OpenAI            | Responses API and Realtime                                                  |
+| 2     | OpenAI-compatible | OpenRouter, Groq, Together, Ollama, LM Studio, Gemini's compatible endpoint |
+| Later | Gemini native     |                                                                             |
+| Later | Anthropic native  |                                                                             |
 
 ## Build or buy
 

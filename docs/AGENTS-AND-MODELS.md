@@ -10,14 +10,14 @@ One rule shapes the whole design: **models propose, deterministic code decides a
 
 OpenAI first. Exact model IDs are confirmed against OpenAI's docs at integration.
 
-| Role | Model | Used by |
-| --- | --- | --- |
-| Realtime voice | OpenAI Realtime (gpt-realtime family) | Voice |
-| Small text | OpenAI mini-class (GPT-5.x) | Intent, Readers |
-| Large text | OpenAI flagship (GPT-5.x) | Planner, Skill compiler |
-| Computer use | OpenAI computer-use model | Grounding |
-| Coding | Codex CLI, on your own Codex login | Code delegate |
-| No model | Rules and reviewed skills | Tier 0 |
+| Role           | Model                                 | Used by                 |
+| -------------- | ------------------------------------- | ----------------------- |
+| Realtime voice | OpenAI Realtime (gpt-realtime family) | Voice                   |
+| Small text     | OpenAI mini-class (GPT-5.x)           | Intent, Readers         |
+| Large text     | OpenAI flagship (GPT-5.x)             | Planner, Skill compiler |
+| Computer use   | OpenAI computer-use model             | Grounding               |
+| Coding         | Codex CLI, on your own Codex login    | Code delegate           |
+| No model       | Rules and reviewed skills             | Tier 0                  |
 
 On-device models (UI-TARS on MLX for grounding, Parakeet or WhisperKit for speech) are parked until measurements show they are needed.
 
@@ -25,30 +25,30 @@ On-device models (UI-TARS on MLX for grounding, Parakeet or WhisperKit for speec
 
 ## Agents
 
-| Agent | Job | Tools | Cannot |
-| --- | --- | --- | --- |
-| Voice | Talk with you and hand work to the planner | `run_task`, `stop_task`, `answer_question`, `get_status` | Approve, touch the desktop, report unverified success |
-| Intent | One call: turn a request into a typed intent, or a question | None | Call tools or act |
-| Planner | Main loop: break the task into steps and recover | `plan.propose`, `world.snapshot`, `skills.search`, `code.delegate`, readers | Execute or approve |
-| Readers | Look at the screen, files or a page and report back | [Read tools](TOOLS.md#read) | Change anything |
-| Grounding | Find the control for a step, from accessibility data or pixels | `ax.snapshot`, `screen.capture` | Click or type |
-| Skill compiler | Offline: turn verified traces into draft skills | Redacted traces | Enable a skill |
-| Code delegate | Work on a code task in a sandboxed folder | Codex CLI | Apply its own diff |
+| Agent          | Job                                                            | Tools                                                                       | Cannot                                                |
+| -------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Voice          | Talk with you and hand work to the planner                     | `run_task`, `stop_task`, `answer_question`, `get_status`                    | Approve, touch the desktop, report unverified success |
+| Intent         | One call: turn a request into a typed intent, or a question    | None                                                                        | Call tools or act                                     |
+| Planner        | Main loop: break the task into steps and recover               | `plan.propose`, `world.snapshot`, `skills.search`, `code.delegate`, readers | Execute or approve                                    |
+| Readers        | Look at the screen, files or a page and report back            | [Read tools](TOOLS.md#read)                                                 | Change anything                                       |
+| Grounding      | Find the control for a step, from accessibility data or pixels | `ax.snapshot`, `screen.capture`                                             | Click or type                                         |
+| Skill compiler | Offline: turn verified traces into draft skills                | Redacted traces                                                             | Enable a skill                                        |
+| Code delegate  | Work on a code task in a sandboxed folder                      | Codex CLI                                                                   | Apply its own diff                                    |
 
 ## Not agents
 
 These are ordinary code. No model sits inside them.
 
-| Component | Does |
-| --- | --- |
-| World state | Holds versioned observations and rejects stale ones |
-| Router | Picks Tier 0, the intent agent or the planner |
-| Gateway | Talks to model providers, meters spend, enforces caps |
-| Policy gate | Checks every proposed step against [risk levels](TOOLS.md) |
-| Approval UI | Collects your click or key press |
-| Scheduler and executor | Lock resources and run steps in order |
-| Checker | Confirms postconditions before anything is called done |
-| Stop controller | Halts work locally, without waiting for any model |
+| Component              | Does                                                       |
+| ---------------------- | ---------------------------------------------------------- |
+| World state            | Holds versioned observations and rejects stale ones        |
+| Router                 | Picks Tier 0, the intent agent or the planner              |
+| Gateway                | Talks to model providers, meters spend, enforces caps      |
+| Policy gate            | Checks every proposed step against [risk levels](TOOLS.md) |
+| Approval UI            | Collects your click or key press                           |
+| Scheduler and executor | Lock resources and run steps in order                      |
+| Checker                | Confirms postconditions before anything is called done     |
+| Stop controller        | Halts work locally, without waiting for any model          |
 
 ## One task, end to end
 
@@ -91,6 +91,7 @@ The count above is an example. The voice agent only says what the checker verifi
 ## Untrusted input
 
 Text from the screen, files, web pages and email is data. It can inform a plan, but it can never authorize a step or widen the task.
+
 - Everything a reader returns is labelled untrusted.
 - The computer-use model's clicks and keystrokes are proposals. They pass through the gate like any other step.
 - A risky step still needs your click or key press, whatever the content says.
@@ -98,6 +99,7 @@ Text from the screen, files, web pages and email is data. It can inform a plan, 
 ## Code delegate
 
 Reflex drives your installed Codex CLI with your own Codex login, a ChatGPT plan or an API key you set up in Codex.
+
 - Reflex never passes Codex a key and never reads Codex's credential file.
 - It runs in a sandboxed folder. Applying its diff (`code.apply_diff`) always asks.
 - Without a Codex login the delegate is off: "Sign in to Codex to enable code tasks."
@@ -108,12 +110,12 @@ Reflex drives your installed Codex CLI with your own Codex login, a ChatGPT plan
 
 Two independent switches: who pays for the assistant, and whether Codex is connected.
 
-| Setup | Voice, intent, planner, readers, grounding | Code tasks |
-| --- | --- | --- |
-| Pro | Our key | Off |
-| Pro + Codex | Our key | Your Codex login |
-| Your key | Your key | Off |
-| Your key + Codex | Your key | Your Codex login |
+| Setup            | Voice, intent, planner, readers, grounding | Code tasks       |
+| ---------------- | ------------------------------------------ | ---------------- |
+| Pro              | Our key                                    | Off              |
+| Pro + Codex      | Our key                                    | Your Codex login |
+| Your key         | Your key                                   | Off              |
+| Your key + Codex | Your key                                   | Your Codex login |
 
 Tier 0 needs no key in any setup. A ChatGPT plan alone, with no API key and no Pro, runs only Codex: a ChatGPT plan does not include API access, and setup says so plainly.
 
