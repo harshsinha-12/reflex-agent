@@ -70,3 +70,49 @@
 .toggle::after { content: ""; position: absolute; width: 17px; height: 17px; left: 2px; top: 2px; border-radius: 50%; background: #fff; transition: transform .3s cubic-bezier(.3,1.8,.5,1); }
 .toggle.on { background: var(--orange); }
 .toggle.on::after { transform: translateX(15px); }
+
+/* status */
+.outcome { --tone: var(--ink-2); display: inline-flex; align-items: center; gap: 7px; min-height: 28px; padding: 0 11px 0 9px; border-radius: var(--radius-pill); font-size: var(--fs-caption); font-weight: 540; white-space: nowrap; color: var(--tone); background: color-mix(in srgb, var(--tone) 10%, var(--surface)); }
+.outcome svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.outcome[data-state="running"] { --tone: var(--orange-deep); }
+.outcome[data-state="running"] svg { animation: spin .9s linear infinite; }
+.outcome[data-state="waiting"], .outcome[data-state="unknown"] { --tone: var(--warn); }
+.outcome[data-state="verified"] { --tone: var(--ok); }
+.outcome[data-state="failed"] { --tone: var(--bad); }
+
+/* rows */
+.rows { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+.row { display: flex; align-items: center; gap: var(--space-4); min-height: 64px; padding: var(--space-3) var(--space-4); }
+.row + .row { border-top: 1px solid var(--line); }
+.row-main { flex: 1; min-width: 0; }
+.row-title { font-size: var(--fs-small); font-weight: 540; }
+.row-detail { font-size: var(--fs-caption); color: var(--ink-3); }
+
+/* switch. The off track is darker than the pictured one in the demo, so the control reads at 3:1. */
+.switch { display: grid; place-items: center; flex: none; width: 48px; height: 44px; border-radius: var(--radius-pill); }
+.switch .toggle:not(.on) { background: var(--ink-3); }
+.switch[disabled] { opacity: .45; cursor: default; }
+
+/* notice */
+.notice { --tone: var(--ink-3); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5); padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent); background: color-mix(in srgb, var(--tone) 8%, var(--surface)); font-size: var(--fs-small); }
+.notice[data-tone="warn"] { --tone: var(--warn); }
+.notice[data-tone="error"] { --tone: var(--bad); }
+.notice-title { font-weight: 560; }
+.notice p + p { color: var(--ink-2); }
+
+/* meter */
+.meter { display: grid; gap: var(--space-2); font-size: var(--fs-small); }
+.meter p { display: flex; justify-content: space-between; gap: var(--space-4); font-variant-numeric: tabular-nums; }
+.meter p span:last-child { color: var(--ink-3); }
+.meter-track { height: 10px; overflow: hidden; border-radius: var(--radius-pill); background: var(--line); }
+.meter-track div { height: 100%; border-radius: inherit; background: var(--ink); }
+.meter[data-high] .meter-track div { background: var(--orange); }
+
+/* empty state */
+.empty-state { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-7) var(--space-5); text-align: center; border: 1.5px dashed var(--line); border-radius: var(--radius-lg); }
+.empty-state h3 { font: 400 var(--fs-title)/1.15 var(--serif); }
+.empty-state p { max-width: 28em; font-size: var(--fs-small); color: var(--ink-2); }
+.empty-state .btn { margin-top: var(--space-3); }
+
+/* keyboard key */
+.kbd { display: inline-block; min-width: 28px; padding: 1px 7px; font: 500 12px/1.6 var(--sans); text-align: center; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 5px; background: var(--surface); }

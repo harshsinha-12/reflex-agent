@@ -41,7 +41,7 @@ export function Demo() {
       </div>
 
       <div className="voice" ref={demo.voiceRef}>
-        <TalkBar said={demo.said} hint={demo.micLabel} listening={demo.listening} held={demo.held} running={demo.running} onPress={demo.micDown} onRelease={demo.micUp} onBareClick={demo.heardNext} onStop={demo.stop} />
+        <TalkBar idPrefix="" said={demo.said} hint={demo.micLabel} listening={demo.listening} held={demo.held} running={demo.running} onPress={demo.micDown} onRelease={demo.micUp} onBareClick={demo.heardNext} onStop={demo.stop} />
 
         <div className="mac">
           <div className="menubar" aria-hidden="true">
@@ -59,7 +59,7 @@ export function Demo() {
             </div>
             <div className="panel">
               <Steps steps={demo.steps} id="steps" />
-              <Approval ref={approveRef} hidden={!demo.approval} question={demo.approval?.text} changes={demo.approval?.list} onAnswer={demo.answer} />
+              <Approval idPrefix="" ref={approveRef} hidden={!demo.approval} question={demo.approval?.text} changes={demo.approval?.list} onAnswer={demo.answer} />
               <div className="result" id="result" hidden={!demo.result}>
                 <p id="resultText">{demo.result?.text}</p>
                 <Button size="small" variant="ghost" id="saveSkill" hidden={!demo.result?.skill} disabled={demo.result?.saved} onClick={demo.save}>

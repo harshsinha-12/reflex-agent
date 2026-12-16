@@ -21,7 +21,7 @@
   .demo { padding-top: 40px; }
   .desktop { grid-template-columns: minmax(0, 1fr); padding: 14px; gap: 14px; }
   .stage { min-height: 350px; }
-  .panel { min-height: 220px; }
+  .desktop .panel { min-height: 220px; }
   .menubar span:not(.app, .grow, .mb-reflex):not(#clock) { display: none; }
   .foot-mug { display: none; }
   .sleeper { width: 128px; margin-bottom: -14px; }
