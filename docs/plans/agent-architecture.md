@@ -3,6 +3,7 @@
 ## Context
 
 The backend design was settled in discussion:
+
 - OpenAI-first models.
 - A realtime voice model that delegates to a text planner.
 - One planner loop with read-only subagents.
@@ -15,6 +16,7 @@ None of this is in the repo yet. `docs/ARCHITECTURE.md` still says "Gemini Live 
 Goal: one reviewable PR that records these decisions so the P0 and P1 work builds against them, then merge it. This plan lands first in its own PR. The docs PR follows once the plan is approved.
 
 **Decisions to record (agreed on 16 December 2026):**
+
 - **Models:** OpenAI-first. Exact model IDs are confirmed against OpenAI's docs at integration, because sources disagreed on names.
 - **User keys:** stay on each Mac in the Keychain. The gateway runs inside the app for your own keys. The cloud gateway serves Pro only. Free requests never pass through our servers, which matches the current site copy.
 - **Voice:** realtime only in v1. On-device speech to text (Parakeet, WhisperKit as backup) and a fix-up text model are parked until voice metrics show they are needed.
@@ -24,18 +26,18 @@ Goal: one reviewable PR that records these decisions so the P0 and P1 work build
 
 A self-review of the first draft found these gaps. Each one now has a home in the files below.
 
-| Gap | Change | Lands in |
-| --- | --- | --- |
-| Keys leave the Keychain into the TypeScript runtime with no rules for handling them | Keys are held in memory only by the gateway. They never go into environment variables, child processes, tool arguments, logs, traces or crash reports. Redaction is tested. | `GATEWAY.md` privacy, `ARCHITECTURE.md` security |
-| Codex CLI needs credentials. Our key can never go to a user's Mac, and handing it a Keychain key would break the child-process rule | Reflex drives the user's installed Codex CLI with the user's own Codex login (a ChatGPT plan or Codex's own API key). Reflex never passes it a key (answer 1) | `AGENTS-AND-MODELS.md`, `GATEWAY.md` |
-| No spending limit when users bring their own keys; realtime audio is billed by the minute | Spending is shown, and local per-task and monthly caps are on by default and editable. The realtime session closes after a set idle time, and audio is sent only while push to talk is held. | `GATEWAY.md` metering |
-| "Never stored on our servers" says nothing about the model provider | Settings names the provider that receives screen text and audio, and links to its data policy. For Pro, we check eligibility for zero data retention and do not assume it. | `GATEWAY.md` privacy |
-| Prompt injection from screen text, web pages, file contents and emails | Everything a reader agent returns is labelled untrusted data. It can inform a plan but never authorize a step. Every proposal still passes the policy gate, and anything risky still needs a click or key press. | `AGENTS-AND-MODELS.md`, `TOOLS.md`, `ARCHITECTURE.md` security |
-| The computer-use model returns actions, not only targets | Its clicks and keystrokes are treated as proposals. They go through the gate like any other step, and it never touches the keyboard or mouse directly. | `AGENTS-AND-MODELS.md` grounding |
-| The "minimum bar per tier" depends on harness scores that do not exist yet | Use an allowlist of known models per tier until the benchmark harness produces scores. Unlisted models work but are labelled "untested". | `GATEWAY.md` router |
-| Unclear how a realtime session starts | With your own key, the Mac connects straight to the provider. On Pro, the cloud issues a short-lived session token and never relays the audio. | `GATEWAY.md`, `AGENTS-AND-MODELS.md` voice |
-| How the TypeScript runtime ships inside a Swift app is not decided | Recorded as an open decision (a bundled Node or Bun binary, or JavaScriptCore). Not decided here. | `ARCHITECTURE.md` open decisions |
-| Two verification steps depend on the network or on lazy rendering | Made the Mermaid CLI and GitHub render checks best effort, each with a fallback | Verification below |
+| Gap                                                                                                                                 | Change                                                                                                                                                                                                           | Lands in                                                       |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Keys leave the Keychain into the TypeScript runtime with no rules for handling them                                                 | Keys are held in memory only by the gateway. They never go into environment variables, child processes, tool arguments, logs, traces or crash reports. Redaction is tested.                                      | `GATEWAY.md` privacy, `ARCHITECTURE.md` security               |
+| Codex CLI needs credentials. Our key can never go to a user's Mac, and handing it a Keychain key would break the child-process rule | Reflex drives the user's installed Codex CLI with the user's own Codex login (a ChatGPT plan or Codex's own API key). Reflex never passes it a key (answer 1)                                                    | `AGENTS-AND-MODELS.md`, `GATEWAY.md`                           |
+| No spending limit when users bring their own keys; realtime audio is billed by the minute                                           | Spending is shown, and local per-task and monthly caps are on by default and editable. The realtime session closes after a set idle time, and audio is sent only while push to talk is held.                     | `GATEWAY.md` metering                                          |
+| "Never stored on our servers" says nothing about the model provider                                                                 | Settings names the provider that receives screen text and audio, and links to its data policy. For Pro, we check eligibility for zero data retention and do not assume it.                                       | `GATEWAY.md` privacy                                           |
+| Prompt injection from screen text, web pages, file contents and emails                                                              | Everything a reader agent returns is labelled untrusted data. It can inform a plan but never authorize a step. Every proposal still passes the policy gate, and anything risky still needs a click or key press. | `AGENTS-AND-MODELS.md`, `TOOLS.md`, `ARCHITECTURE.md` security |
+| The computer-use model returns actions, not only targets                                                                            | Its clicks and keystrokes are treated as proposals. They go through the gate like any other step, and it never touches the keyboard or mouse directly.                                                           | `AGENTS-AND-MODELS.md` grounding                               |
+| The "minimum bar per tier" depends on harness scores that do not exist yet                                                          | Use an allowlist of known models per tier until the benchmark harness produces scores. Unlisted models work but are labelled "untested".                                                                         | `GATEWAY.md` router                                            |
+| Unclear how a realtime session starts                                                                                               | With your own key, the Mac connects straight to the provider. On Pro, the cloud issues a short-lived session token and never relays the audio.                                                                   | `GATEWAY.md`, `AGENTS-AND-MODELS.md` voice                     |
+| How the TypeScript runtime ships inside a Swift app is not decided                                                                  | Recorded as an open decision (a bundled Node or Bun binary, or JavaScriptCore). Not decided here.                                                                                                                | `ARCHITECTURE.md` open decisions                               |
+| Two verification steps depend on the network or on lazy rendering                                                                   | Made the Mermaid CLI and GitHub render checks best effort, each with a fallback                                                                                                                                  | Verification below                                             |
 
 ## Answers from review
 
@@ -49,19 +51,21 @@ See [the implementation plan](implementation.md) for the build order.
 ## Who pays for what
 
 There are two plans and one optional connection, which makes two independent switches:
+
 - **Assistant:** Reflex Pro (our key, through the cloud gateway) or your key (from the Keychain, through the gateway on the Mac).
 - **Code tasks:** Codex connected (your installed Codex CLI with your own login) or off.
 
-| Setup | Voice, intent, planner, readers, grounding | Code tasks |
-| --- | --- | --- |
-| Pro | Our key | Off |
-| Pro + Codex | Our key | Your Codex login |
-| Your key | Your key | Off |
-| Your key + Codex | Your key | Your Codex login |
+| Setup            | Voice, intent, planner, readers, grounding | Code tasks       |
+| ---------------- | ------------------------------------------ | ---------------- |
+| Pro              | Our key                                    | Off              |
+| Pro + Codex      | Our key                                    | Your Codex login |
+| Your key         | Your key                                   | Off              |
+| Your key + Codex | Your key                                   | Your Codex login |
 
 Tier 0 needs no key in any setup.
 
 Edge cases the docs must cover:
+
 - **A key without realtime access** (for example Groq or OpenRouter): voice is unavailable in v1, and typed commands still work. The app says so plainly.
 - **No Codex login:** the code delegate is off. Settings shows "Sign in to Codex to enable code tasks."
 - **A ChatGPT plan only, with no API key and no Pro:** only Codex works, because a ChatGPT plan does not include API access. Setup says plainly that the assistant needs an API key or Pro.
@@ -77,6 +81,7 @@ Edge cases the docs must cover:
 ## Files
 
 ### New: `docs/AGENTS-AND-MODELS.md` (commit 1)
+
 - **Model roster:** OpenAI Realtime, GPT-5.x mini-class, GPT-5.x flagship, OpenAI computer-use, Codex CLI, optional UI-TARS on MLX, and "no model" for Tier 0.
 - **Swap rule:** the router replaces each model for users on their own keys.
 - **Seven agents,** each with job, model, tools, and what it cannot do:
@@ -101,6 +106,7 @@ Edge cases the docs must cover:
 - **Visual:** `docs/assets/agents.svg`, a new agent map in the brand's light style (cream `#F3F1EC`, ink `#15140F`, orange `#E4572E`). The existing SVGs are dark. Restyling them is out of scope; I'll mention it in the PR.
 
 ### New: `docs/GATEWAY.md` (commit 2)
+
 - **Two deployments of one package:**
   - Inside the Mac app, with your own keys from the Keychain.
   - In the cloud, for Pro with our OpenAI key.
@@ -129,6 +135,7 @@ Edge cases the docs must cover:
 - **Model quality labels in Settings,** based on harness scores.
 
 ### New: `docs/TOOLS.md` (commit 3)
+
 - **The execution ladder:** native API, then accessibility, then keyboard and mouse, then vision.
 - **Worked examples:**
   - "Open my Invoices folder"
@@ -145,6 +152,7 @@ Edge cases the docs must cover:
   - Edge cases: iCloud placeholders, name collisions, aliases, open files, `.DS_Store`, external drives.
 
 ### Edits (commit 4)
+
 - **`docs/ARCHITECTURE.md`:**
   - Add a "Voice layer" section.
   - Update "Intelligence tiers" with the model per tier and a link to the new doc.
@@ -177,7 +185,9 @@ Edge cases the docs must cover:
   - Change "5–10×" to "5 to 10×".
 
 ### Prototype copy (commit 5)
+
 Make OpenAI the default provider in the Mac prototype, so it matches the docs:
+
 - `apps/web/components/mac/Setup.tsx`: provider order OpenAI, Gemini, with OpenAI as the default.
 - `apps/web/components/mac/Manage.tsx`: "OpenAI, with your key"; "OpenAI did not accept it."
 

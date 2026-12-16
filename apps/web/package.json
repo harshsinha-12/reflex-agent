@@ -12,8 +12,7 @@
     "format:check": "cd ../.. && prettier --check .",
     "typecheck": "tsc --noEmit",
     "check:contrast": "node scripts/contrast.mjs",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm run check:contrast",
-    "prepare": "cd ../.. && husky"
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run check:contrast"
   },
   "dependencies": {
     "next": "^16.5.2",
@@ -27,9 +26,7 @@
     "eslint": "^10.17.0",
     "eslint-config-next": "^16.5.2",
     "eslint-config-prettier": "^10.2.0",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.7.0",
-    "prettier": "^3.10.3",
-    "typescript": "~5.9"
+    "typescript": "~5.9",
+    "vitest": "^5.1.0"
   }
 }

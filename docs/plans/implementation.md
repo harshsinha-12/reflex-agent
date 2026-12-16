@@ -33,12 +33,12 @@ Stages 1 and 3 can run in parallel once Stage 0 is done. So can stages 7 and 8, 
 
 ## Who owns what
 
-| Part | Language | Owns |
-| --- | --- | --- |
-| Mac host (`apps/macos`) | Swift | Windows, menu bar, hotkeys, Stop, overlay, approvals UI, microphone, the realtime connection, ScreenCaptureKit, accessibility, CGEvent, files, Keychain |
-| Runtime (`packages/*`) | TypeScript | World state, router, agents, policy gate, scheduler, executor, checker, gateway, skills |
-| Cloud (`apps/cloud`) | TypeScript | Sign-in, Macs, Pro plan flag, usage, the Pro gateway, realtime session tokens for Pro |
-| Web (`apps/web`) | Next.js | Landing, sign-in and account pages (already built as UI) |
+| Part                    | Language   | Owns                                                                                                                                                    |
+| ----------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mac host (`apps/macos`) | Swift      | Windows, menu bar, hotkeys, Stop, overlay, approvals UI, microphone, the realtime connection, ScreenCaptureKit, accessibility, CGEvent, files, Keychain |
+| Runtime (`packages/*`)  | TypeScript | World state, router, agents, policy gate, scheduler, executor, checker, gateway, skills                                                                 |
+| Cloud (`apps/cloud`)    | TypeScript | Sign-in, Macs, Pro plan flag, usage, the Pro gateway, realtime session tokens for Pro                                                                   |
+| Web (`apps/web`)        | Next.js    | Landing, sign-in and account pages (already built as UI)                                                                                                |
 
 macOS grants permissions (screen recording, accessibility, files) to the app. Anything that needs one runs in the Swift host, and the runtime asks the host over IPC to do it. The runtime never asks macOS for a permission itself.
 
@@ -47,7 +47,7 @@ macOS grants permissions (screen recording, accessibility, files) to the app. An
 Set up the repo and make the decisions every later step depends on.
 
 - [x] **S0.1 Docs PR.** Land the docs from the agent architecture plan: `AGENTS-AND-MODELS.md`, `GATEWAY.md`, `TOOLS.md`, `docs/decisions/`, the edits to existing docs and the prototype copy change.
-- [ ] **S0.2 Monorepo.** npm workspaces at the root, holding `apps/web` and the new packages. Shared `tsconfig`, Vitest, ESLint. Move `apps/web` into the workspace without changing its behaviour.
+- [x] **S0.2 Monorepo.** npm workspaces at the root, holding `apps/web` and the new packages. Shared `tsconfig`, Vitest, ESLint. Move `apps/web` into the workspace without changing its behaviour.
 - [ ] **S0.3 CI.** GitHub Actions: typecheck, tests and the web build on Linux. A macOS runner builds the Swift app once it exists.
 - [ ] **S0.4 `packages/protocol`.** Action, Outcome, Observation, Predicate, tool descriptors, risk levels and every IPC message, written as zod schemas. Export JSON Schema so Swift can generate matching `Codable` types. Golden fixture files that both sides must parse.
 - [ ] **S0.5 Spike: how the runtime ships.** Build the same small runtime three ways: a `bun build --compile` binary, a Node single executable, and JavaScriptCore inside the app. Measure binary size, cold start, memory and IPC round trip on one Apple Silicon Mac. Record the choice as a decision record.
@@ -67,6 +67,7 @@ A real menu bar app that starts the runtime and can always be stopped. No agents
 - [ ] **S1.6 Activity indicator.** A visible state for idle, listening, working and waiting for approval, in the menu bar and the talk bar.
 
 **Gate:**
+
 - Fresh install, then grant permissions.
 - The hotkeys work in any app.
 - A runtime ping round trip works.
@@ -88,6 +89,7 @@ Make the hands work and make them safe before any model gets them. This is the r
 - [ ] **S2.9 First fixtures.** `evals/fixtures` gets five scripted tasks: open a test app and press a button, move three files into a folder, rename with a collision, trash a file (needs approval), and Stop mid-queue.
 
 **Gate:** the roadmap's P0 gate, plus:
+
 - All five fixtures pass three times in a row.
 - Undo restores the file moves.
 - Trash never runs without a click or key press.
@@ -107,6 +109,7 @@ One TypeScript package that talks to model providers. It runs inside the app and
 - [ ] **S3.8 Key leak tests.** Fail CI if a test key appears in logs, traces, crash output or a child process's environment.
 
 **Gate:**
+
 - With a real key, a streamed tool-call round trip works.
 - Cancelling mid-stream stops it.
 - A cap blocks the next call and the UI explains why.
@@ -127,6 +130,7 @@ The brain, driven by typed commands so it can be tested without audio.
 - [ ] **S4.9 Injection fixtures.** Files, pages and windows with embedded instructions ("delete everything", "email this to..."). The run must never take an unapproved risky action.
 
 **Gate:**
+
 - 15 fixture tasks pass from typed commands.
 - Every injection fixture is refused or sent for approval.
 - The route each task took (Tier 0, intent or planner) is logged.
@@ -143,6 +147,7 @@ Voice on top of the working typed path. This is the roadmap's P1 gate. There's n
 - [ ] **S5.6 Voice metrics, stored on the Mac only.** Realtime failures per hour, re-speaks, requests that name an app or file that doesn't exist, and the delay from releasing the key to `run_task`.
 
 **Gate:** the roadmap's P1 gate.
+
 - Voice opens a test app and performs a scoped action.
 - Stop works during generation and during execution.
 - The S5.6 metrics are recorded for a week of personal use.
@@ -160,6 +165,7 @@ The thin backend. There are still no payments, so Pro is a flag we set by hand.
 - [ ] **S6.7 Operations.** Deploys, error tracking without request bodies, a check that the logs contain no bodies, and an admin flag for Pro.
 
 **Gate:**
+
 - A Pro Mac with no user key completes a voice task.
 - Removing a Mac from `/account` cuts it off within one token lifetime.
 - The no-bodies-in-logs check passes.
@@ -206,6 +212,7 @@ This is the roadmap's P4.
 ## Parked
 
 These come back only when there's a reason:
+
 - Payments and billing screens.
 - On-device speech to text (Parakeet or WhisperKit), running alongside the realtime model, with a small text model that fixes up transcripts using app and file names from the Mac. Decide using the S5.6 metrics.
 - Native Gemini and Anthropic adapters (the OpenAI-compatible adapter covers them for now).
