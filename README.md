@@ -1,9 +1,8 @@
 <p align="center">
-  <img src="docs/assets/hero.svg" alt="Reflex: intelligence at the speed of intent" width="100%" />
+  <img src="docs/assets/hero.svg" alt="Reflex: think it. Done. A local-first, real-time computer-use agent for macOS." width="100%" />
 </p>
 
 <p align="center">
-  <strong>Think it. Done.</strong><br/>
   A research-driven, model-agnostic computer-use agent for macOS.
 </p>
 
