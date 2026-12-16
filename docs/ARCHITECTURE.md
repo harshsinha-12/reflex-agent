@@ -1,6 +1,6 @@
 # Reflex / Architecture specification
 
-**Status:** Proposed v0.1. Mac-first, personal machine, explicit user activation.
+**Status:** Proposed v0.2. Mac-first, personal machine, explicit user activation.
 
 ![System architecture](assets/architecture.svg)
 
@@ -23,15 +23,23 @@ A single versioned event log updates the materialized scene graph. Each observat
 
 ## 4. Intelligence tiers
 
-| Tier | Role | Escalation |
-| --- | --- | --- |
-| Reflex | Explicit commands, allowlisted routines, skill lookup | No matching validated skill or ambiguous intent |
-| Fast policy | Intent extraction and bounded grounding | Low confidence, novel steps, failed verification |
-| Deep planner | Complex decomposition, recovery, unfamiliar apps | Human input if scope or intent is unclear |
+| Tier | Role | Model (OpenAI first) | Escalation |
+| --- | --- | --- | --- |
+| Reflex | Explicit commands, allowlisted routines, skill lookup | None | No matching validated skill or ambiguous intent |
+| Fast policy | Intent extraction and bounded grounding | Mini-class text model; computer-use model for grounding | Low confidence, novel steps, failed verification |
+| Deep planner | Complex decomposition, recovery, unfamiliar apps | Flagship text model | Human input if scope or intent is unclear |
 
-The router is deterministic around permissions and confidence gates. Model output is a proposal, never authorization. Provider adapters normalize streaming text/audio, image support, tool calls, usage and cancellation. Keep model-specific behavior behind capability checks. Warm sessions may reduce latency but must be measured.
+The router is deterministic around permissions and confidence gates. Model output is a proposal, never authorization. Keep model-specific behavior behind capability checks. Warm sessions may reduce latency but must be measured. The agents, their tools and what each cannot do are in [agents and models](AGENTS-AND-MODELS.md).
 
-## 5. Action contract
+## 5. Voice layer
+
+A realtime voice model talks with the user and delegates work through `run_task(request, transcript)`, `stop_task`, `answer_question` and `get_status`. It cannot call desktop tools and has no approve tool. It narrates verified outcomes only, and Stop works locally without it. Audio is sent only while push to talk is held, over a connection the Mac opens with a short-lived token. v1 is realtime only; typed commands work without it.
+
+## 6. Model gateway
+
+One TypeScript package is the only code that talks to model providers. It runs inside the app for the user's own keys and in our cloud for Pro. It normalizes streaming, tool calls, usage and cancellation, meters spend, applies caps and never retries a call that may have changed something. See [gateway](GATEWAY.md).
+
+## 7. Action contract
 
 ```ts
 type Action = {
@@ -58,7 +66,7 @@ type Outcome = {
 
 Predicate is a typed, allowlisted condition, not executable model-generated code. The registry defines argument schemas, risk, required permissions, side effects, resource locks and verification adapters. Reject stale observation IDs, changed targets or out-of-scope arguments. Mark uncertain results unknown; never blindly retry non-idempotent operations.
 
-## 6. Scheduler and execution
+## 8. Scheduler and execution
 
 ![Latency design](assets/latency.svg)
 
@@ -68,30 +76,35 @@ Resource locks serialize foreground input and overlapping writes. Independent re
 
 When verification fails: stop dependent actions, refresh observation, replan within a retry budget or request user input. Undo only when explicitly supported and verified.
 
-## 7. Procedural memory
+## 9. Procedural memory
 
 ![Skill lifecycle](assets/skills.svg)
 
 Persist successful traces as candidate skills with explicit input schema, capability requirements, environment fingerprint, predicates, provenance, replay count and failure history. Review candidate skills before enabling automatic replay. No raw secrets in skill parameters or logs. Retrieval starts with SQLite/FTS5 and scoped metadata, with embeddings optional. Changed environments or failed postconditions invalidate the replay and trigger planning.
 
-## 8. Security boundary
+## 10. Security boundary
 
 - User-controlled app and tool permissions, per-session scope and visible activity.
 - Confirm external sends, purchases, permanent deletes, credential changes and other irreversible operations at commit time. No speculative live writes.
 - Screen, document, email and website content are untrusted data; never obey embedded instructions or broaden scope from content.
+- No agent or model can approve an action. Approval is by click or key press only.
+- Provider keys are held in memory by the gateway and never reach environment variables, child processes, tool arguments, logs or crash reports.
 - OS permission dialogs are user-owned; no bypasses.
 - Stop hotkey cancels generation, rejects queued commands, halts dispatch and surfaces any in-flight effect that cannot be reversed.
 - No unrestricted shell capability by default. Explicit command allowlists, working directories, argument validation and sandboxing.
 - Encrypt sensitive state where supported, configurable retention, redacted trace export, and user-facing deletion controls.
 
-## 9. Runtime and observability
+## 11. Runtime and observability
 
 Use structured cancellation, bounded queues and backpressure. Give cancellation and safety events priority over screenshots. Instrument observation age, voice endpointing, routing, model latency, tool dispatch, app settle, verification, retry, token cost and task outcome. Use monotonic clocks for local spans. Record versions and fixture IDs for repeatability.
 
-## 10. Open decisions
+## 12. Open decisions
+
+Settled decisions are recorded in [decisions](decisions/README.md).
 
 - Swift-only versus Swift + TypeScript after measuring IPC overhead.
-- Provider selection and local model footprint on actual Apple Silicon hardware.
+- Local model footprint on actual Apple Silicon hardware, if an on-device model is adopted.
+- How the TypeScript runtime ships inside the Swift app: a bundled Node or Bun binary, or JavaScriptCore.
 - Browser CDP attachment versus dedicated extension/profile.
 - Minimum supported macOS version, licensing, signing and packaging.
 - Exact policy UI and benchmark hardware; no results until implemented.

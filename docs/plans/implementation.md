@@ -46,7 +46,7 @@ macOS grants permissions (screen recording, accessibility, files) to the app. An
 
 Set up the repo and make the decisions every later step depends on.
 
-- [ ] **S0.1 Docs PR.** Land the docs from the agent architecture plan: `AGENTS-AND-MODELS.md`, `GATEWAY.md`, `TOOLS.md`, `docs/decisions/`, the edits to existing docs and the prototype copy change.
+- [x] **S0.1 Docs PR.** Land the docs from the agent architecture plan: `AGENTS-AND-MODELS.md`, `GATEWAY.md`, `TOOLS.md`, `docs/decisions/`, the edits to existing docs and the prototype copy change.
 - [ ] **S0.2 Monorepo.** npm workspaces at the root, holding `apps/web` and the new packages. Shared `tsconfig`, Vitest, ESLint. Move `apps/web` into the workspace without changing its behaviour.
 - [ ] **S0.3 CI.** GitHub Actions: typecheck, tests and the web build on Linux. A macOS runner builds the Swift app once it exists.
 - [ ] **S0.4 `packages/protocol`.** Action, Outcome, Observation, Predicate, tool descriptors, risk levels and every IPC message, written as zod schemas. Export JSON Schema so Swift can generate matching `Codable` types. Golden fixture files that both sides must parse.

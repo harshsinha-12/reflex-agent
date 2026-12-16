@@ -42,7 +42,7 @@ Each rung down is slower and less reliable, so it needs more checking.
 
 ## An action
 
-Written to match the `Action` type in the [architecture action contract](ARCHITECTURE.md#action-contract). The predicate shape is illustrative.
+Written to match the `Action` type in the [architecture action contract](ARCHITECTURE.md#7-action-contract). The predicate shape is illustrative.
 
 ```json
 {

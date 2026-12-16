@@ -15,7 +15,13 @@ These are candidate references, not adopted dependencies or validated performanc
 | [Playwright](https://github.com/microsoft/playwright) | Scoped browser automation |
 | [OSWorld](https://github.com/xlang-ai/OSWorld) | Reproducible desktop evaluation |
 | [Gemini Live API](https://ai.google.dev/gemini-api/docs/live) | Streaming multimodal provider candidate |
-| [OpenAI Realtime API](https://platform.openai.com/docs/guides/realtime) | Streaming provider candidate |
+| [OpenAI Realtime API](https://platform.openai.com/docs/guides/realtime) | Voice provider, chosen first |
+| [Codex CLI](https://github.com/openai/codex) | Code delegate on the user's own login |
+| [Vercel AI SDK](https://github.com/vercel/ai) | Provider layer behind the gateway interface |
+| [Portkey gateway](https://github.com/Portkey-AI/gateway) | Routing and fallback design |
+| [OpenRouter](https://openrouter.ai) | One key for many models |
+| [WhisperKit](https://github.com/argmaxinc/argmax-oss-swift) | On-device speech to text, parked |
+| [speech-swift](https://github.com/soniqo/speech-swift) | On-device Parakeet and other speech models, parked |
 
 ## Research hypotheses
 
