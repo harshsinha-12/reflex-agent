@@ -1,6 +1,6 @@
 # Reflex web
 
-The landing page and design system for Reflex. Next.js (App Router) and TypeScript, with no UI or animation libraries.
+The landing page, design system and Mac app screens for Reflex. Next.js (App Router) and TypeScript, with no UI or animation libraries.
 
 Reflex itself is pre-implementation. The demo on this page is scripted: it uses no microphone, calls no model and touches nothing on your Mac.
 
@@ -66,6 +66,26 @@ flowchart LR
 ```
 
 Status names follow the outcome states in [the action contract](../../docs/ARCHITECTURE.md): verified, failed, cancelled and unknown.
+
+## Mac app screens
+
+`/mac` is a clickable prototype of the planned macOS app: setup, the menu bar, talking, a running task, approvals, Stop, history, skills, settings and failures. It is a design reference drawn in the web app. The real app is planned in SwiftUI, and nothing here touches your Mac.
+
+![Four Mac screens: permissions, talk, approval and history](docs/mac.jpg)
+
+```mermaid
+stateDiagram-v2
+  [*] --> Talk
+  Talk --> Planning: let go
+  Planning --> Approve
+  Approve --> Working: approve (click or key)
+  Approve --> NothingChanged: not now
+  Planning --> NothingChanged: stop
+  Working --> Done: verified
+  Working --> StoppedPartWay: stop
+```
+
+Screens have their own links, such as `/mac#approve`. There is no paywall screen: payments are parked.
 
 ## Behaviour worth keeping
 
