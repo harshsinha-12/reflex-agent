@@ -27,7 +27,7 @@ A self-review of the first draft found these gaps. Each one now has a home in th
 | Gap | Change | Lands in |
 | --- | --- | --- |
 | Keys leave the Keychain into the TypeScript runtime with no rules for handling them | Keys are held in memory only by the gateway. They never go into environment variables, child processes, tool arguments, logs, traces or crash reports. Redaction is tested. | `GATEWAY.md` privacy, `ARCHITECTURE.md` security |
-| Codex CLI needs an OpenAI key, and Pro users cannot be given ours | The code delegate is available only with your own OpenAI key in v1 (answer 1) | `AGENTS-AND-MODELS.md` |
+| Codex CLI needs credentials. Our key can never go to a user's Mac, and handing it a Keychain key would break the child-process rule | Reflex drives the user's installed Codex CLI with the user's own Codex login (a ChatGPT plan or Codex's own API key). Reflex never passes it a key (answer 1) | `AGENTS-AND-MODELS.md`, `GATEWAY.md` |
 | No spending limit when users bring their own keys; realtime audio is billed by the minute | Spending is shown, and local per-task and monthly caps are on by default and editable. The realtime session closes after a set idle time, and audio is sent only while push to talk is held. | `GATEWAY.md` metering |
 | "Never stored on our servers" says nothing about the model provider | Settings names the provider that receives screen text and audio, and links to its data policy. For Pro, we check eligibility for zero data retention and do not assume it. | `GATEWAY.md` privacy |
 | Prompt injection from screen text, web pages, file contents and emails | Everything a reader agent returns is labelled untrusted data. It can inform a plan but never authorize a step. Every proposal still passes the policy gate, and anything risky still needs a click or key press. | `AGENTS-AND-MODELS.md`, `TOOLS.md`, `ARCHITECTURE.md` security |
@@ -39,10 +39,32 @@ A self-review of the first draft found these gaps. Each one now has a home in th
 
 ## Answers from review
 
-1. **Code delegate on Pro:** your own OpenAI key only in v1. It is not routed through our proxy.
+1. **Code delegate:** uses your own Codex login, on any plan. Reflex never passes Codex a key and never reads Codex's credential file. Pro does not pay for Codex in v1. Routing Codex through our gateway with a short-lived, metered token is a possible later step.
 2. **Spend caps for your own keys:** per-task and monthly caps, on by default, with spending shown per task and per month.
 3. **Where decisions live:** one record per decision in `docs/decisions/`.
 4. **PR flow:** this plan PR first. The docs PR follows after approval.
+
+## Who pays for what
+
+There are two plans and one optional connection, which makes two independent switches:
+- **Assistant:** Reflex Pro (our key, through the cloud gateway) or your key (from the Keychain, through the gateway on the Mac).
+- **Code tasks:** Codex connected (your installed Codex CLI with your own login) or off.
+
+| Setup | Voice, intent, planner, readers, grounding | Code tasks |
+| --- | --- | --- |
+| Pro | Our key | Off |
+| Pro + Codex | Our key | Your Codex login |
+| Your key | Your key | Off |
+| Your key + Codex | Your key | Your Codex login |
+
+On-device speech to text and Tier 0 need no key in any setup.
+
+Edge cases the docs must cover:
+- **A key without realtime access** (for example Groq or OpenRouter): voice falls back to on-device speech to text, which feeds the text planner.
+- **No Codex login:** the code delegate is off. Settings shows "Sign in to Codex to enable code tasks."
+- **A ChatGPT plan only, with no API key and no Pro:** only Codex works, because a ChatGPT plan does not include API access. Setup says plainly that the assistant needs an API key or Pro.
+- **Codex rate limits** on ChatGPT plans: the checker treats "rate limited" as a clean failure, never as a half-applied change.
+- **To check before shipping:** whether OpenAI's current Codex terms allow a third-party app to drive the CLI non-interactively on a ChatGPT plan.
 
 ## Branch and PR
 
@@ -71,7 +93,8 @@ A self-review of the first draft found these gaps. Each one now has a home in th
   - Stop works locally.
   - Tool calls carry an idempotency key, and `run_task` returns at once.
 - **Trust labels:** everything a reader agent returns is untrusted data. The computer-use model's actions are proposals that pass through the gate.
-- **Code delegate:** works only with your own OpenAI key in v1, including on Pro. It runs in a sandboxed folder, gets no other keys, and applying its diff needs approval.
+- **Code delegate:** drives your installed Codex CLI with your own Codex login, on any plan. Reflex never passes it a key. It runs in a sandboxed folder, and applying its diff needs approval.
+- **Who pays for what:** the two-switch table from this plan.
 - **Diagram:** a Mermaid sequence for one task (voice, router, planner, gate, approval, executor, checker, narration).
 - **Visual:** `docs/assets/agents.svg`, a new agent map in the brand's light style (cream `#F3F1EC`, ink `#15140F`, orange `#E4572E`). The existing SVGs are dark. Restyling them is out of scope; I'll mention it in the PR.
 
@@ -137,7 +160,7 @@ A self-review of the first draft found these gaps. Each one now has a home in th
   - `0002-user-keys-stay-on-the-mac.md`
   - `0003-realtime-voice-delegates.md`
   - `0004-no-agent-can-approve.md`
-  - `0005-code-delegate-own-key-only.md`
+  - `0005-code-delegate-uses-your-codex-login.md`
   - `0006-spend-caps-on-by-default.md`
   - Renumber the sections.
 - **`docs/ROADMAP.md`:**
