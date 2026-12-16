@@ -10,8 +10,15 @@ export function Desktop({ children, state, live, open, go }: Props) {
       <div className="m-menubar">
         <span className="m-front">Finder</span>
         <span className="m-fill" />
-        <button type="button" className="m-item" data-live={live || undefined} aria-expanded={open} onClick={() => go(open ? 'talk' : 'menu')}>
-          <i aria-hidden="true" />Reflex: {state}
+        <button
+          type="button"
+          className="m-item"
+          data-live={live || undefined}
+          aria-expanded={open}
+          onClick={() => go(open ? 'talk' : 'menu')}
+        >
+          <i aria-hidden="true" />
+          Reflex: {state}
         </button>
         <span>9:41</span>
       </div>

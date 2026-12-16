@@ -10,7 +10,10 @@ import { Controls } from './Controls';
 import { Feedback } from './Feedback';
 import { Voice } from './Voice';
 
-const THEMES = [{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }] as const;
+const THEMES = [
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+] as const;
 
 /* Every token and component in one place, in both themes. */
 export function Gallery() {
@@ -20,7 +23,10 @@ export function Gallery() {
   return (
     <main className="system">
       <div className="system-top">
-        <Link className="brand" href="/"><i aria-hidden="true" />reflex</Link>
+        <Link className="brand" href="/">
+          <i aria-hidden="true" />
+          reflex
+        </Link>
         <Segmented label="Theme" options={THEMES} value={theme} onChange={setTheme} />
       </div>
       <h1>Design system</h1>
@@ -34,10 +40,14 @@ export function Gallery() {
           <Button variant="accent">Accent</Button>
           <Button variant="ghost">Ghost</Button>
           <Button size="small">Small</Button>
-          <Button variant="ghost" size="small">Small ghost</Button>
+          <Button variant="ghost" size="small">
+            Small ghost
+          </Button>
           <Button disabled>Disabled</Button>
         </div>
-        <p className="sr-only" role="status">{clicks ? `Primary pressed ${clicks} times` : ''}</p>
+        <p className="sr-only" role="status">
+          {clicks ? `Primary pressed ${clicks} times` : ''}
+        </p>
       </section>
 
       <Controls />

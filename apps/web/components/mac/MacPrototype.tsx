@@ -10,9 +10,21 @@ import { History, Problems, Review, Settings, Skills } from './Manage';
 import { GROUPS, IDS, titleOf, type Go, type ScreenId } from './screens';
 import { Install, Model, Permissions } from './Setup';
 
-const THEMES = [{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }] as const;
+const THEMES = [
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+] as const;
 
-const STATE: Partial<Record<ScreenId, string>> = { working: 'Working', approve: 'Needs you', moving: 'Working', send: 'Needs you', stopped: 'Stopped', unchanged: 'Ready', done: 'Done', problems: 'Needs you' };
+const STATE: Partial<Record<ScreenId, string>> = {
+  working: 'Working',
+  approve: 'Needs you',
+  moving: 'Working',
+  send: 'Needs you',
+  stopped: 'Stopped',
+  unchanged: 'Ready',
+  done: 'Done',
+  problems: 'Needs you',
+};
 
 const fromHash = (): ScreenId => {
   const id = location.hash.slice(1) as ScreenId;
@@ -21,7 +33,10 @@ const fromHash = (): ScreenId => {
 
 export function MacPrototype() {
   const theme = useTheme();
-  const [{ screen, live }, setView] = useState<{ screen: ScreenId; live: boolean }>({ screen: 'install', live: false });
+  const [{ screen, live }, setView] = useState<{ screen: ScreenId; live: boolean }>({
+    screen: 'install',
+    live: false,
+  });
 
   const nav = useRef<HTMLElement>(null);
 
@@ -39,7 +54,9 @@ export function MacPrototype() {
 
   useEffect(() => {
     if (screen !== 'working' && screen !== 'approve' && screen !== 'moving') return;
-    const escape = (e: KeyboardEvent) => { if (e.key === 'Escape') go(screen === 'moving' ? 'stopped' : 'unchanged'); };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') go(screen === 'moving' ? 'stopped' : 'unchanged');
+    };
     addEventListener('keydown', escape);
     return () => removeEventListener('keydown', escape);
   }, [screen, go]);
@@ -75,7 +92,10 @@ export function MacPrototype() {
   return (
     <main className="m-page">
       <header className="m-top">
-        <Link className="brand" href="/"><i aria-hidden="true" />reflex</Link>
+        <Link className="brand" href="/">
+          <i aria-hidden="true" />
+          reflex
+        </Link>
         <p>Mac app, design prototype. Nothing here touches your Mac.</p>
         <Segmented label="Theme" options={THEMES} value={theme} onChange={setTheme} />
       </header>
@@ -87,15 +107,26 @@ export function MacPrototype() {
               <h2>{group.name}</h2>
               <ul>
                 {group.screens.map(([id, name]) => (
-                  <li key={id}><a href={`#${id}`} aria-current={screen === id ? 'page' : undefined}>{name}</a></li>
+                  <li key={id}>
+                    <a href={`#${id}`} aria-current={screen === id ? 'page' : undefined}>
+                      {name}
+                    </a>
+                  </li>
                 ))}
               </ul>
             </div>
           ))}
         </nav>
-        <Desktop state={STATE[screen] ?? 'Ready'} live={STATE[screen] === 'Working' || STATE[screen] === 'Needs you'} open={screen === 'menu'} go={go}>
+        <Desktop
+          state={STATE[screen] ?? 'Ready'}
+          live={STATE[screen] === 'Working' || STATE[screen] === 'Needs you'}
+          open={screen === 'menu'}
+          go={go}
+        >
           {/* A new key per screen resets its local state. */}
-          <div className="m-screen" key={screen} data-screen={screen} aria-label={titleOf(screen)}>{views[screen]}</div>
+          <div className="m-screen" key={screen} data-screen={screen} aria-label={titleOf(screen)}>
+            {views[screen]}
+          </div>
         </Desktop>
       </div>
     </main>

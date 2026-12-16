@@ -11,7 +11,9 @@ import { Questions } from '@/components/Questions';
 export default function LandingPage() {
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
       <PageStage />
       <Nav />
       <main id="main">

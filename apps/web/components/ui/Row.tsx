@@ -1,7 +1,11 @@
 import type { ReactNode } from 'react';
 
 export function Rows({ children, label }: { children: ReactNode; label?: string }) {
-  return <ul className="rows" aria-label={label}>{children}</ul>;
+  return (
+    <ul className="rows" aria-label={label}>
+      {children}
+    </ul>
+  );
 }
 
 type Props = { title: ReactNode; detail?: ReactNode; leading?: ReactNode; children?: ReactNode };

@@ -28,8 +28,19 @@ export function FootLamp() {
 
   return (
     <div ref={sleeper} className="sleeper">
-      <button type="button" className="lamp-btn" id="footLampBtn" role="switch" aria-checked={dark} aria-label="Lamp-lit dark mode. Wake the sleeping lamp"
-        onClick={() => toggleLamp('foot')} onPointerEnter={stirFoot} onFocus={stirFoot} onPointerLeave={settleFoot} onBlur={settleFoot} />
+      <button
+        type="button"
+        className="lamp-btn"
+        id="footLampBtn"
+        role="switch"
+        aria-checked={dark}
+        aria-label="Lamp-lit dark mode. Wake the sleeping lamp"
+        onClick={() => toggleLamp('foot')}
+        onPointerEnter={stirFoot}
+        onFocus={stirFoot}
+        onPointerLeave={settleFoot}
+        onBlur={settleFoot}
+      />
       <svg ref={svg} id="footLamp" viewBox="0 0 320 420" aria-hidden="true" focusable="false" />
     </div>
   );

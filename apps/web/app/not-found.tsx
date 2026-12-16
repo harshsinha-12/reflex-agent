@@ -9,7 +9,9 @@ export default function NotFound() {
     <main className="wrap lost">
       <h1>Nothing here.</h1>
       <p>The link may be old, or have a typo.</p>
-      <Link className="btn primary" href="/">Back to Reflex</Link>
+      <Link className="btn primary" href="/">
+        Back to Reflex
+      </Link>
     </main>
   );
 }

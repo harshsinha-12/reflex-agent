@@ -37,18 +37,43 @@ export function AccessDialog() {
   };
 
   return (
-    <dialog ref={dialog} id="access" aria-labelledby="access-title" onClick={(e) => { if (e.target === dialog.current) close(); }}>
-      <button type="button" className="x" aria-label="Close" onClick={close}>&times;</button>
+    <dialog
+      ref={dialog}
+      id="access"
+      aria-labelledby="access-title"
+      onClick={(e) => {
+        if (e.target === dialog.current) close();
+      }}
+    >
+      <button type="button" className="x" aria-label="Close" onClick={close}>
+        &times;
+      </button>
       <form ref={form} id="accessForm" noValidate hidden={done} onSubmit={submit}>
         <h2 id="access-title">{pro ? 'Get early access to Pro' : 'Get early access'}</h2>
-        <p id="accessNote">{pro ? 'One email when Pro opens. No card needed now.' : 'One email when there is something to download.'}</p>
-        <Field ref={email} id="email" label="Email" type="email" autoComplete="email" placeholder="you@example.com" error={invalid ? "That doesn't look like an email address. Check for a typo." : undefined} />
-        <button type="submit" className="btn primary">Join the list</button>
+        <p id="accessNote">
+          {pro
+            ? 'One email when Pro opens. No card needed now.'
+            : 'One email when there is something to download.'}
+        </p>
+        <Field
+          ref={email}
+          id="email"
+          label="Email"
+          type="email"
+          autoComplete="email"
+          placeholder="you@example.com"
+          error={invalid ? "That doesn't look like an email address. Check for a typo." : undefined}
+        />
+        <button type="submit" className="btn primary">
+          Join the list
+        </button>
       </form>
       <div id="accessDone" hidden={!done}>
         <h2>You&apos;re on the list.</h2>
         <p>This is a prototype, so nothing was sent or saved.</p>
-        <button type="button" className="btn ghost" onClick={close}>Close</button>
+        <button type="button" className="btn ghost" onClick={close}>
+          Close
+        </button>
       </div>
     </dialog>
   );

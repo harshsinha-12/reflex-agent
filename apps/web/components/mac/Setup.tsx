@@ -12,9 +12,15 @@ import { Window } from './Window';
 
 export function Install({ go }: { go: Go }) {
   return (
-    <Window title="Reflex" size="narrow" footer={<Button onClick={() => go('permissions')}>Open Reflex</Button>}>
+    <Window
+      title="Reflex"
+      size="narrow"
+      footer={<Button onClick={() => go('permissions')}>Open Reflex</Button>}
+    >
       <div className="m-install">
-        <span className="m-icon" aria-hidden="true"><i /></span>
+        <span className="m-icon" aria-hidden="true">
+          <i />
+        </span>
         <span className="m-arrow" aria-hidden="true" />
         <span className="m-folder" aria-hidden="true" />
       </div>
@@ -34,15 +40,35 @@ export function Permissions({ go }: { go: Go }) {
   const ready = PERMISSIONS.every((p) => 'optional' in p || allowed.includes(p.key));
 
   return (
-    <Window title="Set up Reflex" footer={<Button disabled={!ready} onClick={() => go('model')}>Continue</Button>}>
+    <Window
+      title="Set up Reflex"
+      footer={
+        <Button disabled={!ready} onClick={() => go('model')}>
+          Continue
+        </Button>
+      }
+    >
       <h2>Three permissions.</h2>
       <p className="m-lede">macOS asks you for each one. You can turn them off later.</p>
       <Rows label="Permissions">
         {PERMISSIONS.map((p) => (
-          <Row key={p.key} title={p.title} detail={'optional' in p ? `${p.why}. Skip it to type instead.` : p.why}>
-            {allowed.includes(p.key)
-              ? <Status kind="verified" label="Allowed" />
-              : <Button size="small" variant="ghost" aria-label={`Allow ${p.title}`} onClick={() => setAllowed((all) => [...all, p.key])}>Allow</Button>}
+          <Row
+            key={p.key}
+            title={p.title}
+            detail={'optional' in p ? `${p.why}. Skip it to type instead.` : p.why}
+          >
+            {allowed.includes(p.key) ? (
+              <Status kind="verified" label="Allowed" />
+            ) : (
+              <Button
+                size="small"
+                variant="ghost"
+                aria-label={`Allow ${p.title}`}
+                onClick={() => setAllowed((all) => [...all, p.key])}
+              >
+                Allow
+              </Button>
+            )}
           </Row>
         ))}
       </Rows>
@@ -50,8 +76,14 @@ export function Permissions({ go }: { go: Go }) {
   );
 }
 
-const PLANS = [{ value: 'key', label: 'My API key' }, { value: 'pro', label: 'Pro' }] as const;
-const PROVIDERS = [{ value: 'openai', label: 'OpenAI' }, { value: 'gemini', label: 'Gemini' }] as const;
+const PLANS = [
+  { value: 'key', label: 'My API key' },
+  { value: 'pro', label: 'Pro' },
+] as const;
+const PROVIDERS = [
+  { value: 'openai', label: 'OpenAI' },
+  { value: 'gemini', label: 'Gemini' },
+] as const;
 
 export function Model({ go }: { go: Go }) {
   const [plan, setPlan] = useState<'key' | 'pro'>('key');
@@ -59,18 +91,48 @@ export function Model({ go }: { go: Go }) {
   const [key, setKey] = useState('');
 
   return (
-    <Window title="Set up Reflex" footer={<Button type="submit" form="m-model">{plan === 'key' ? 'Save and start' : 'Sign in'}</Button>}>
+    <Window
+      title="Set up Reflex"
+      footer={
+        <Button type="submit" form="m-model">
+          {plan === 'key' ? 'Save and start' : 'Sign in'}
+        </Button>
+      }
+    >
       <h2>Which model?</h2>
       <Segmented label="How to run models" options={PLANS} value={plan} onChange={setPlan} />
-      <form id="m-model" className="m-form" onSubmit={(e) => { e.preventDefault(); go('talk'); }}>
+      <form
+        id="m-model"
+        className="m-form"
+        onSubmit={(e) => {
+          e.preventDefault();
+          go('talk');
+        }}
+      >
         {plan === 'key' ? (
           <>
-            <Segmented label="Provider" options={PROVIDERS} value={provider} onChange={setProvider} />
-            <Field label="API key" type="password" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)} placeholder="Paste your key" />
-            <p className="m-small">Kept in your Keychain. Requests go straight from this Mac to your provider.</p>
+            <Segmented
+              label="Provider"
+              options={PROVIDERS}
+              value={provider}
+              onChange={setProvider}
+            />
+            <Field
+              label="API key"
+              type="password"
+              autoComplete="off"
+              value={key}
+              onChange={(e) => setKey(e.target.value)}
+              placeholder="Paste your key"
+            />
+            <p className="m-small">
+              Kept in your Keychain. Requests go straight from this Mac to your provider.
+            </p>
           </>
         ) : (
-          <Notice title="Models included">Requests go through our servers. Screen and audio are never stored there.</Notice>
+          <Notice title="Models included">
+            Requests go through our servers. Screen and audio are never stored there.
+          </Notice>
         )}
       </form>
     </Window>

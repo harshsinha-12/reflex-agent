@@ -15,19 +15,34 @@ type Props = {
 };
 
 /* Shown before anything changes. It is answered by click or key press, never by voice. */
-export function Approval({ question, changes, onAnswer, hidden, ref, idPrefix, confirmLabel = 'Approve', children }: Props) {
+export function Approval({
+  question,
+  changes,
+  onAnswer,
+  hidden,
+  ref,
+  idPrefix,
+  confirmLabel = 'Approve',
+  children,
+}: Props) {
   const generated = useId();
   const id = (name: string) => `${idPrefix ?? generated}${name}`;
   return (
     <div className="approve" id={id('approve')} ref={ref} hidden={hidden}>
       <p id={id('approveText')}>{question}</p>
       <ul id={id('approveList')} hidden={!changes?.length}>
-        {changes?.map((line) => <li key={line}>{line}</li>)}
+        {changes?.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
       </ul>
       {children}
       <div>
-        <Button size="small" id={id('approveYes')} onClick={() => onAnswer(true)}>{confirmLabel}</Button>
-        <Button size="small" variant="ghost" id={id('approveNo')} onClick={() => onAnswer(false)}>Not now</Button>
+        <Button size="small" id={id('approveYes')} onClick={() => onAnswer(true)}>
+          {confirmLabel}
+        </Button>
+        <Button size="small" variant="ghost" id={id('approveNo')} onClick={() => onAnswer(false)}>
+          Not now
+        </Button>
       </div>
     </div>
   );

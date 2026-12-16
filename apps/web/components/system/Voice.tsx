@@ -20,11 +20,27 @@ export function Voice() {
     <section aria-labelledby="voice">
       <h2 id="voice">Voice and tasks</h2>
       <div className="stack">
-        <TalkBar said={held ? 'Tidy my Downloads.' : 'Say something.'} hint={held ? 'Let go to run' : 'Hold to talk'} listening={held} held={held} running onPress={() => setHeld(true)} onRelease={() => setHeld(false)} onBareClick={() => setAnswer('Ran a command')} onStop={() => setAnswer('Stopped')} />
+        <TalkBar
+          said={held ? 'Tidy my Downloads.' : 'Say something.'}
+          hint={held ? 'Let go to run' : 'Hold to talk'}
+          listening={held}
+          held={held}
+          running
+          onPress={() => setHeld(true)}
+          onRelease={() => setHeld(false)}
+          onBareClick={() => setAnswer('Ran a command')}
+          onStop={() => setAnswer('Stopped')}
+        />
         <div className="two">
-          <div className="panel"><Steps steps={STEPS} /></div>
           <div className="panel">
-            <Approval question="Move 9 files into 3 folders?" changes={['invoice-oct.pdf to Receipts', 'IMG_2041.heic to Photos', 'and 7 more']} onAnswer={(yes) => setAnswer(yes ? 'Approved' : 'Not approved')} />
+            <Steps steps={STEPS} />
+          </div>
+          <div className="panel">
+            <Approval
+              question="Move 9 files into 3 folders?"
+              changes={['invoice-oct.pdf to Receipts', 'IMG_2041.heic to Photos', 'and 7 more']}
+              onAnswer={(yes) => setAnswer(yes ? 'Approved' : 'Not approved')}
+            />
             <p role="status">{answer}</p>
           </div>
         </div>

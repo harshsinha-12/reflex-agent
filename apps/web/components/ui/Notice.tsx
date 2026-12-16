@@ -1,6 +1,11 @@
 import type { ReactNode } from 'react';
 
-type Props = { tone?: 'info' | 'warn' | 'error'; title: string; children?: ReactNode; action?: ReactNode };
+type Props = {
+  tone?: 'info' | 'warn' | 'error';
+  title: string;
+  children?: ReactNode;
+  action?: ReactNode;
+};
 
 export function Notice({ tone = 'info', title, children, action }: Props) {
   return (

@@ -2,8 +2,24 @@
 export const ORDER = ['tidy', 'test', 'papers', 'night'] as const;
 export type TaskKey = (typeof ORDER)[number];
 
-export type Scene = { moved: number; read: number; gathered: boolean; note: boolean; found: boolean; target: boolean; on: boolean };
-export const EMPTY_SCENE: Scene = { moved: 0, read: 0, gathered: false, note: false, found: false, target: false, on: false };
+export type Scene = {
+  moved: number;
+  read: number;
+  gathered: boolean;
+  note: boolean;
+  found: boolean;
+  target: boolean;
+  on: boolean;
+};
+export const EMPTY_SCENE: Scene = {
+  moved: 0,
+  read: 0,
+  gathered: false,
+  note: false,
+  found: false,
+  target: false,
+  on: false,
+};
 
 export type TaskContext = {
   wait: (ms: number) => Promise<void>;
@@ -30,12 +46,25 @@ export type Task = {
 };
 
 export const FILES: [name: string, folder: number][] = [
-  ['invoice-oct.pdf', 0], ['IMG_2041.heic', 1], ['setup.dmg', 2], ['cab-receipt.pdf', 0], ['beach.jpg', 1],
-  ['app-2.1.pkg', 2], ['rent-nov.pdf', 0], ['scan-03.png', 1], ['tools.zip', 2],
+  ['invoice-oct.pdf', 0],
+  ['IMG_2041.heic', 1],
+  ['setup.dmg', 2],
+  ['cab-receipt.pdf', 0],
+  ['beach.jpg', 1],
+  ['app-2.1.pkg', 2],
+  ['rent-nov.pdf', 0],
+  ['scan-03.png', 1],
+  ['tools.zip', 2],
 ];
 export const FOLDERS = ['Receipts', 'Photos', 'Installers'];
 export const TINTS = ['#E4572E', '#7C9A72', '#B8852F'];
-export const PAPERS = ['Attention routing for GUI agents', 'Grounding clicks in screenshots', 'When agents should ask', 'Caching skills that drift', 'Measuring task success'];
+export const PAPERS = [
+  'Attention routing for GUI agents',
+  'Grounding clicks in screenshots',
+  'When agents should ask',
+  'Caching skills that drift',
+  'Measuring task success',
+];
 
 const UNCHANGED = 'Okay. Nothing was changed.';
 
@@ -44,8 +73,19 @@ export const TASKS: Record<TaskKey, Task> = {
     phrase: 'Tidy my Downloads',
     say: 'Tidy my Downloads.',
     app: 'Finder',
-    steps: [['Look in Downloads', '9 loose files'], ['Plan the moves', 'by type, nothing gets deleted']],
-    approve: { text: 'Move 9 files into 3 folders?', list: ['invoice-oct.pdf to Receipts', 'IMG_2041.heic to Photos', 'setup.dmg to Installers', 'and 6 more'] },
+    steps: [
+      ['Look in Downloads', '9 loose files'],
+      ['Plan the moves', 'by type, nothing gets deleted'],
+    ],
+    approve: {
+      text: 'Move 9 files into 3 folders?',
+      list: [
+        'invoice-oct.pdf to Receipts',
+        'IMG_2041.heic to Photos',
+        'setup.dmg to Installers',
+        'and 6 more',
+      ],
+    },
     declined: UNCHANGED,
     done: 'Moved 9 files and checked each one. Nothing was deleted.',
     skill: 'Tidy Downloads',
@@ -65,7 +105,10 @@ export const TASKS: Record<TaskKey, Task> = {
     phrase: 'Why is this test failing?',
     say: 'Why is this test failing?',
     app: 'Editor',
-    steps: [['Open the project', 'straight to the folder'], ['Find the failing test', 'retry.test.ts']],
+    steps: [
+      ['Open the project', 'straight to the folder'],
+      ['Find the failing test', 'retry.test.ts'],
+    ],
     approve: { text: 'Run the tests in this folder?', list: ['npm test, in ~/code/sample-app'] },
     declined: UNCHANGED,
     done: 'The test expects 3 calls. The loop on line 41 only makes 2.',
@@ -80,7 +123,10 @@ export const TASKS: Record<TaskKey, Task> = {
     phrase: 'Sum up my open papers',
     say: 'Sum up my open papers.',
     app: 'Browser',
-    steps: [['Find the paper tabs', '5 found'], ['Read them side by side', 'read only']],
+    steps: [
+      ['Find the paper tabs', '5 found'],
+      ['Read them side by side', 'read only'],
+    ],
     declined: UNCHANGED,
     done: 'A one-page note with 5 sources is ready. Nothing was posted or shared.',
     skill: 'Sum up open papers',
@@ -104,7 +150,11 @@ export const TASKS: Record<TaskKey, Task> = {
     phrase: 'Where is Night Shift?',
     say: 'Where is Night Shift?',
     app: 'Settings',
-    steps: [['Open System Settings', ''], ['Go to Displays', ''], ['Point to it', 'highlighted on screen']],
+    steps: [
+      ['Open System Settings', ''],
+      ['Go to Displays', ''],
+      ['Point to it', 'highlighted on screen'],
+    ],
     approve: { text: 'It is right here. Turn it on?', list: [] },
     declined: 'Left it off. You know where it is now.',
     done: 'Night Shift is on.',

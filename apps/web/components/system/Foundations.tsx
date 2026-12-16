@@ -3,7 +3,21 @@
 import { useEffect, useState } from 'react';
 import type { Theme } from '@/lib/theme';
 
-const COLOURS = ['paper', 'surface', 'ink', 'ink-2', 'ink-3', 'line', 'orange', 'orange-deep', 'on-orange', 'brass', 'ok', 'warn', 'bad'];
+const COLOURS = [
+  'paper',
+  'surface',
+  'ink',
+  'ink-2',
+  'ink-3',
+  'line',
+  'orange',
+  'orange-deep',
+  'on-orange',
+  'brass',
+  'ok',
+  'warn',
+  'bad',
+];
 const TYPE = [
   { token: 'fs-display', name: 'Display', sample: 'Think it. Done.', serif: true },
   { token: 'fs-title', name: 'Title', sample: 'Nothing saved yet.', serif: true },
@@ -21,8 +35,14 @@ export function Foundations({ theme }: { theme: Theme }) {
 
   useEffect(() => {
     const style = getComputedStyle(document.documentElement);
-    const names = [...COLOURS, ...SPACE.map((n) => `space-${n}`), ...RADII.map((n) => `radius-${n}`)];
-    setValues(Object.fromEntries(names.map((name) => [name, style.getPropertyValue(`--${name}`).trim()])));
+    const names = [
+      ...COLOURS,
+      ...SPACE.map((n) => `space-${n}`),
+      ...RADII.map((n) => `radius-${n}`),
+    ];
+    setValues(
+      Object.fromEntries(names.map((name) => [name, style.getPropertyValue(`--${name}`).trim()])),
+    );
   }, [theme]);
 
   return (
@@ -44,8 +64,17 @@ export function Foundations({ theme }: { theme: Theme }) {
         <h2 id="type">Type</h2>
         {TYPE.map((row) => (
           <div className="type-row" key={row.token}>
-            <p>{row.name}<span>{row.serif ? 'Instrument Serif' : 'Geist'}</span></p>
-            <p style={{ font: `${row.weight ?? 400} var(--${row.token})/1.2 var(--${row.serif ? 'serif' : 'sans'})` }}>{row.sample}</p>
+            <p>
+              {row.name}
+              <span>{row.serif ? 'Instrument Serif' : 'Geist'}</span>
+            </p>
+            <p
+              style={{
+                font: `${row.weight ?? 400} var(--${row.token})/1.2 var(--${row.serif ? 'serif' : 'sans'})`,
+              }}
+            >
+              {row.sample}
+            </p>
           </div>
         ))}
       </section>
@@ -64,7 +93,9 @@ export function Foundations({ theme }: { theme: Theme }) {
           {RADII.map((name) => (
             <figure key={name}>
               <i className="corner" style={{ borderRadius: `var(--radius-${name})` }} />
-              <figcaption>{name} {values[`radius-${name}`]}</figcaption>
+              <figcaption>
+                {name} {values[`radius-${name}`]}
+              </figcaption>
             </figure>
           ))}
         </div>

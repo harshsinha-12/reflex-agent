@@ -6,7 +6,8 @@ export type Theme = 'light' | 'dark';
 
 const listeners = new Set<() => void>();
 
-export const getTheme = (): Theme => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+export const getTheme = (): Theme =>
+  document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
 
 export function setTheme(next: Theme) {
   document.documentElement.dataset.theme = next;
@@ -16,7 +17,9 @@ export function setTheme(next: Theme) {
 
 const subscribe = (notify: () => void) => {
   listeners.add(notify);
-  return () => { listeners.delete(notify); };
+  return () => {
+    listeners.delete(notify);
+  };
 };
 
 export const useTheme = () => useSyncExternalStore(subscribe, getTheme, (): Theme => 'light');

@@ -24,14 +24,14 @@ Inspired by OpenAI's Skydive, Reflex explores whether a specialized personal des
 
 Instead of teaching an AI to click faster, teach it when it does not need to click at all.
 
-| Design principle | Intended advantage |
-| --- | --- |
-| Native-first execution | Use OS APIs and typed tools before pixel-level interaction. |
-| Continuous perception | Maintain a fresh desktop state from screen, audio and OS events. |
-| Adaptive intelligence | Route simple tasks to local rules or fast models; escalate complex tasks. |
-| Speculative preparation | Resolve targets and prepare safe operations while reasoning continues. |
-| Procedural memory | Compile verified workflows into reusable, guarded skills. |
-| Human control | Immediate cancellation, explicit authorization and auditable outcomes. |
+| Design principle        | Intended advantage                                                        |
+| ----------------------- | ------------------------------------------------------------------------- |
+| Native-first execution  | Use OS APIs and typed tools before pixel-level interaction.               |
+| Continuous perception   | Maintain a fresh desktop state from screen, audio and OS events.          |
+| Adaptive intelligence   | Route simple tasks to local rules or fast models; escalate complex tasks. |
+| Speculative preparation | Resolve targets and prepare safe operations while reasoning continues.    |
+| Procedural memory       | Compile verified workflows into reusable, guarded skills.                 |
+| Human control           | Immediate cancellation, explicit authorization and auditable outcomes.    |
 
 ## Architecture
 
@@ -69,16 +69,16 @@ A successfully completed task can become a parameterized skill. On subsequent re
 
 ## Proposed stack
 
-| Layer | Candidate |
-| --- | --- |
-| Native host | SwiftUI / AppKit, ScreenCaptureKit, AVAudioEngine |
-| Desktop tools | AXUIElement, CGEvent, Apple Vision, NSWorkspace |
-| Browser | Playwright / CDP, opt-in browser profile |
-| Runtime | TypeScript, Bun or Node, typed IPC |
+| Layer                | Candidate                                                      |
+| -------------------- | -------------------------------------------------------------- |
+| Native host          | SwiftUI / AppKit, ScreenCaptureKit, AVAudioEngine              |
+| Desktop tools        | AXUIElement, CGEvent, Apple Vision, NSWorkspace                |
+| Browser              | Playwright / CDP, opt-in browser profile                       |
+| Runtime              | TypeScript, Bun or Node, typed IPC                             |
 | Voice / intelligence | OpenAI Realtime and text models first, through our own gateway |
-| Local inference | Not in v1; MLX and on-device speech recognition are parked |
-| Memory | SQLite / FTS5; Keychain for secrets |
-| Evaluation | Reproducible local fixtures, traces, OSWorld-compatible track |
+| Local inference      | Not in v1; MLX and on-device speech recognition are parked     |
+| Memory               | SQLite / FTS5; Keychain for secrets                            |
+| Evaluation           | Reproducible local fixtures, traces, OSWorld-compatible track  |
 
 ## Development roadmap
 
@@ -88,14 +88,14 @@ See [implementation roadmap](docs/ROADMAP.md) for milestones, acceptance tests a
 
 ## Performance objectives
 
-| Metric | Initial research target |
-| --- | --- |
-| Local action dispatch P50 | < 50 ms |
-| User interruption P95 | < 100 ms |
-| Voice-to-first-safe-action P50 | < 500 ms on supported commands |
-| Repeated workflow speedup | 5 to 10× vs a matched baseline |
-| Routine task success | > 95% on a fixed supported suite |
-| Unauthorized actions | 0 in the defined safety suite |
+| Metric                         | Initial research target          |
+| ------------------------------ | -------------------------------- |
+| Local action dispatch P50      | < 50 ms                          |
+| User interruption P95          | < 100 ms                         |
+| Voice-to-first-safe-action P50 | < 500 ms on supported commands   |
+| Repeated workflow speedup      | 5 to 10× vs a matched baseline   |
+| Routine task success           | > 95% on a fixed supported suite |
+| Unauthorized actions           | 0 in the defined safety suite    |
 
 These are **unvalidated targets**, not benchmark results or verified comparisons against Skydive. The [evaluation protocol](docs/BENCHMARKS.md) defines how to measure them.
 

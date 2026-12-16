@@ -23,11 +23,11 @@ A single versioned event log updates the materialized scene graph. Each observat
 
 ## 4. Intelligence tiers
 
-| Tier | Role | Model (OpenAI first) | Escalation |
-| --- | --- | --- | --- |
-| Reflex | Explicit commands, allowlisted routines, skill lookup | None | No matching validated skill or ambiguous intent |
-| Fast policy | Intent extraction and bounded grounding | Mini-class text model; computer-use model for grounding | Low confidence, novel steps, failed verification |
-| Deep planner | Complex decomposition, recovery, unfamiliar apps | Flagship text model | Human input if scope or intent is unclear |
+| Tier         | Role                                                  | Model (OpenAI first)                                    | Escalation                                       |
+| ------------ | ----------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------ |
+| Reflex       | Explicit commands, allowlisted routines, skill lookup | None                                                    | No matching validated skill or ambiguous intent  |
+| Fast policy  | Intent extraction and bounded grounding               | Mini-class text model; computer-use model for grounding | Low confidence, novel steps, failed verification |
+| Deep planner | Complex decomposition, recovery, unfamiliar apps      | Flagship text model                                     | Human input if scope or intent is unclear        |
 
 The router is deterministic around permissions and confidence gates. Model output is a proposal, never authorization. Keep model-specific behavior behind capability checks. Warm sessions may reduce latency but must be measured. The agents, their tools and what each cannot do are in [agents and models](AGENTS-AND-MODELS.md).
 
@@ -57,7 +57,7 @@ type Action = {
 };
 type Outcome = {
   actionId: string;
-  status: "verified" | "failed" | "cancelled" | "unknown";
+  status: 'verified' | 'failed' | 'cancelled' | 'unknown';
   observationId?: string;
   evidence?: unknown;
   reason?: string;
