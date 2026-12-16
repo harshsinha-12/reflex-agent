@@ -1,0 +1,28 @@
+/* Layout for the /system gallery only. */
+.system { width: min(960px, 100% - 48px); margin-inline: auto; padding-bottom: 96px; }
+.system-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-5); }
+.system h1 { margin-top: var(--space-6); font-size: var(--fs-display); line-height: 1.02; }
+.system section { display: grid; gap: var(--space-5); padding-top: var(--space-8); }
+.system h2 { font-size: 36px; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--space-4) var(--space-3); margin: 0; padding: 0; list-style: none; }
+.swatches i { display: block; height: 72px; border: 1px solid var(--line); border-radius: var(--radius-md); }
+.swatches b { display: block; margin-top: 6px; font-size: var(--fs-small); font-weight: 540; }
+.swatches span { font-size: var(--fs-caption); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.type-row { display: grid; grid-template-columns: 180px 1fr; align-items: baseline; gap: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.type-row p:first-child { font-size: var(--fs-small); font-weight: 540; }
+.type-row span { display: block; font-size: var(--fs-caption); font-weight: 400; color: var(--ink-3); }
+.specimens { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-4); }
+.specimens.centered { align-items: center; }
+.specimens figure { display: grid; justify-items: center; gap: var(--space-2); margin: 0; font-size: var(--fs-caption); color: var(--ink-3); }
+.bar { display: block; height: 32px; background: var(--orange); border-radius: 2px; }
+.corner { display: block; width: 72px; height: 48px; border: 1.5px solid var(--ink); background: var(--surface); }
+.stack { display: grid; gap: var(--space-4); justify-items: stretch; align-content: start; }
+.stack > .segmented { justify-self: start; }
+.two { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: var(--space-5); }
+.system .talk { justify-self: center; }
+.note-line { font-size: var(--fs-caption); color: var(--ink-3); }
+
+@media (max-width: 640px) {
+  .system { width: calc(100% - 36px); }
+  .two, .type-row { grid-template-columns: minmax(0, 1fr); }
+}
