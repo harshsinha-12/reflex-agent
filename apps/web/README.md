@@ -1,6 +1,6 @@
 # Reflex web
 
-The landing page for Reflex. Next.js (App Router) and TypeScript, with no UI or animation libraries.
+The landing page and design system for Reflex. Next.js (App Router) and TypeScript, with no UI or animation libraries.
 
 Reflex itself is pre-implementation. The demo on this page is scripted: it uses no microphone, calls no model and touches nothing on your Mac.
 
@@ -17,6 +17,7 @@ cd apps/web
 npm install
 npm run dev        # http://localhost:3000
 npm run typecheck
+npm run check:contrast   # colour pairs against WCAG AA, both themes
 npm run build      # fetches the two Google Fonts at build time
 ```
 
@@ -45,9 +46,26 @@ flowchart LR
 | `components/lamp/` | The three lamp switches |
 | `lib/lamp.ts` | Flex, the desk lamp: springs, hop timelines, pull chain |
 | `lib/sky.ts` | The landscape and paper grain, painted on canvas |
-| `styles/` | Plain CSS per section. Theme colours are variables in `base.css` |
+| `components/ui/` | Shared components, used by the page and the gallery |
+| `styles/tokens.css` | Colour, type, space and shape, for both themes |
+| `styles/` | Plain CSS. `ui.css` holds the components, the rest is per section |
 
 React owns what the page says. The lamp and the landscape are imperative classes driven through refs, because they redraw every frame or paint pixels.
+
+## Design system
+
+`/system` shows every token and component in both themes. Swatch values are read from the live stylesheet, so the page cannot drift from the code.
+
+![Design system gallery](docs/system.jpg)
+
+```mermaid
+flowchart LR
+  tokens["tokens.css"] --> css["ui.css"] --> ui["components/ui"]
+  ui --> landing["Landing page"]
+  ui --> gallery["/system"]
+```
+
+Status names follow the outcome states in [the action contract](../../docs/ARCHITECTURE.md): verified, failed, cancelled and unknown.
 
 ## Behaviour worth keeping
 
