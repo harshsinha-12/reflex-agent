@@ -1,2 +1,2 @@
-apps/web/node_modules/.bin/lint-staged
-cd apps/web && npm run typecheck
+node_modules/.bin/lint-staged
+npm run typecheck
