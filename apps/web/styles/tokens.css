@@ -1,0 +1,103 @@
+/* Colour, type, space and shape. These names are the source of truth for Figma too. */
+:root {
+  --serif: var(--font-serif), 'Iowan Old Style', Georgia, serif;
+  --sans: var(--font-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --fs-caption: 13px;
+  --fs-small: 15px;
+  --fs-body: 17px;
+  --fs-heading: 19px;
+  --fs-title: 30px;
+  --fs-display: clamp(40px, 4.6vw, 62px);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+
+  --radius-xs: 6px;
+  --radius-sm: 11px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  --ease-spring: cubic-bezier(.3, 1.6, .5, 1);
+  --ease-pop: cubic-bezier(.3, 1.7, .5, 1);
+
+  --paper: #F3F1EC;
+  --surface: #FCFBF8;
+  --ink: #15140F;
+  --ink-2: #4A463F;
+  --ink-3: #6B665C;
+  --line: #DCD6CA;
+  --orange: #E4572E;
+  --orange-deep: #B03D19;
+  --on-orange: #15140F;
+  --brass: #B8852F;
+
+  --ok: #2C6642;
+  --warn: #7A4E0E;
+  --bad: #A3242B;
+
+  --wood: #D3A877;
+  --wood-deep: #B48656;
+  --sky-1: #B7D7E2;
+  --sky-2: #EDF1E6;
+  --hill-far: #B9C9A8;
+  --hill-near: #8FAA86;
+  --sun: #FFC85C;
+  --cloud: #FFFFFF;
+  --frame: #15140F;
+  --screen: #E7EEF0;
+  --sky-top: #B5D0E7;
+  --sky-mid: #D6E5EC;
+  --sky-low: #F7ECDD;
+  --wash: #DDEAF3;
+  --lift: 0 30px 60px -42px rgba(52, 40, 16, .55), 0 2px 6px -3px rgba(52, 40, 16, .14);
+
+  --lamp-metal: #1F1D17;
+  --lamp-ring: #6A655B;
+  --shade-1: #F26B40;
+  --shade-2: #D2461F;
+}
+
+:root[data-theme="dark"] {
+  --paper: #231A15;
+  --surface: #31251E;
+  --ink: #F8ECDD;
+  --ink-2: #DCCAB5;
+  --ink-3: #B29F8C;
+  --line: #4A392D;
+  --orange: #F0734C;
+  --orange-deep: #FF9D75;
+  --on-orange: #1C120C;
+  --brass: #E3B15C;
+
+  --ok: #92D3A6;
+  --warn: #E9BD68;
+  --bad: #FF9A92;
+
+  --wood: #8A603F;
+  --wood-deep: #5A3D2A;
+  --sky-1: #1E2040;
+  --sky-2: #5B4260;
+  --hill-far: #353250;
+  --hill-near: #262539;
+  --sun: #FFC85C;
+  --cloud: #6D5F7E;
+  --frame: #9A7A60;
+  --screen: #453A45;
+  --sky-top: #1A172D;
+  --sky-mid: #3C2B4A;
+  --sky-low: #B46751;
+  --wash: #3D2D40;
+  --lift: 0 30px 60px -40px rgba(0, 0, 0, .85);
+
+  --lamp-metal: #9C7E64;
+  --lamp-ring: #DDBE9C;
+}

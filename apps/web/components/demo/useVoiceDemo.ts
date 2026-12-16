@@ -1,11 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import type { Step } from '@/components/ui/Steps';
 import { react } from '@/lib/lamp-stage';
 import { reducedMotion } from '@/lib/motion';
 import { EMPTY_SCENE, ORDER, TASKS, type Scene, type Task, type TaskContext, type TaskKey } from './tasks';
-
-export type Step = { id: number; title: string; detail: string; state: 'now' | 'done' | 'halted' };
 
 type Run = { key: TaskKey; task: Task; controller: AbortController; done: string[]; partial: string; phase: 'listening' | 'working' };
 type Press = { interrupt: true } | { interrupt: false; run: Run; release: () => void; heard: boolean };
