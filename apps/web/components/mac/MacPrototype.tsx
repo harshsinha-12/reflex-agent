@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Segmented } from '@/components/ui/Segmented';
 import { setTheme, useTheme } from '@/lib/theme';
 import { Desktop } from './Desktop';
+import { Approve, Done, Menu, Moving, Send, Stopped, Talk, Unchanged, Working } from './Everyday';
 import { GROUPS, IDS, titleOf, type Go, type ScreenId } from './screens';
 import { Install, Model, Permissions } from './Setup';
 
@@ -54,6 +55,15 @@ export function MacPrototype() {
     install: <Install {...props} />,
     permissions: <Permissions {...props} />,
     model: <Model {...props} />,
+    menu: <Menu {...props} />,
+    talk: <Talk {...props} />,
+    working: <Working go={go} live={live} />,
+    approve: <Approve {...props} />,
+    moving: <Moving go={go} live={live} />,
+    unchanged: <Unchanged {...props} />,
+    send: <Send />,
+    stopped: <Stopped {...props} />,
+    done: <Done {...props} />,
   };
 
   return (
