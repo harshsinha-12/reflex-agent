@@ -101,7 +101,7 @@ These are **unvalidated targets**, not benchmark results or verified comparisons
 
 ## Getting started
 
-The repo is an npm workspace (Node 22.12 or newer). Today it runs the web prototype only:
+The repo is an npm workspace (Node 22.18 or newer). Today it runs the web prototype only:
 
 ```bash
 npm install

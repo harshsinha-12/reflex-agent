@@ -10,3 +10,6 @@ docs/assets
 apps/web/docs
 # Compact hand-written CSS. Prettier would put every declaration on its own line.
 apps/web/styles
+# Written by packages/protocol/scripts/generate.ts
+packages/protocol/schema
+**/.build

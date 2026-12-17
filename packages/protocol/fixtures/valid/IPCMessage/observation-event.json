@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "id": "m1",
+  "type": "observation.event",
+  "observation": {
+    "observationId": "o-112",
+    "sessionId": "s-01",
+    "monotonicMs": 1520.5,
+    "source": "accessibility",
+    "app": {
+      "bundleId": "com.apple.finder",
+      "name": "Finder",
+      "pid": 412
+    },
+    "window": {
+      "id": 77,
+      "title": "Desktop"
+    },
+    "display": {
+      "id": 1,
+      "scale": 2,
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "width": 1470,
+        "height": 956
+      }
+    },
+    "data": {
+      "nodes": [
+        {
+          "role": "AXButton",
+          "label": "Open"
+        }
+      ]
+    }
+  }
+}

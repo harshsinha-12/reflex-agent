@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "id": "m1",
+  "type": "voice.call",
+  "sessionId": "s-01",
+  "tool": "run_task",
+  "args": {
+    "request": "Open Invoices",
+    "transcript": "open my invoices folder"
+  },
+  "idempotencyKey": "call-1"
+}
