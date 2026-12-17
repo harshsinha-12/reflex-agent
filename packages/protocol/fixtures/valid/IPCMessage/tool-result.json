@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "id": "m1",
+  "type": "tool.result",
+  "replyTo": "m1",
+  "outcome": {
+    "actionId": "a2",
+    "status": "verified",
+    "observationId": "o-113",
+    "evidence": {
+      "exists": true,
+      "bytes": 120
+    }
+  }
+}

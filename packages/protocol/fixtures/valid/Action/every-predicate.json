@@ -1,0 +1,45 @@
+{
+  "id": "a3",
+  "sessionId": "s-01",
+  "observationId": "o-112",
+  "capability": "files.move",
+  "args": {
+    "from": "~/Desktop/notes.txt",
+    "to": "~/Desktop/Documents/notes.txt"
+  },
+  "resources": ["fs:~/Desktop"],
+  "dependsOn": ["a1"],
+  "preconditions": [
+    {
+      "type": "app.running",
+      "bundleId": "com.apple.finder"
+    },
+    {
+      "type": "app.frontmost",
+      "bundleId": "com.apple.finder"
+    },
+    {
+      "type": "element.exists",
+      "role": "AXButton",
+      "label": "Open"
+    },
+    {
+      "type": "element.value",
+      "role": "AXCheckBox",
+      "label": "Night Shift",
+      "value": "1"
+    }
+  ],
+  "postconditions": [
+    {
+      "type": "file.exists",
+      "path": "~/Desktop/Documents/notes.txt"
+    },
+    {
+      "type": "file.absent",
+      "path": "~/Desktop/notes.txt"
+    }
+  ],
+  "deadlineMs": 5000,
+  "idempotencyKey": "s-01:a2"
+}

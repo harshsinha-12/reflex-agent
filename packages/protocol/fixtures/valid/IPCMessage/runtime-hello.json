@@ -1,0 +1,7 @@
+{
+  "v": 1,
+  "id": "m1",
+  "type": "runtime.hello",
+  "replyTo": "m1",
+  "runtimeVersion": "0.1.0"
+}

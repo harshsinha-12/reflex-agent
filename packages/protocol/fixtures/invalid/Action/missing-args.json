@@ -1,0 +1,26 @@
+{
+  "id": "a2",
+  "sessionId": "s-01",
+  "observationId": "o-112",
+  "capability": "files.move",
+  "resources": ["fs:~/Desktop"],
+  "dependsOn": ["a1"],
+  "preconditions": [
+    {
+      "type": "file.exists",
+      "path": "~/Desktop/notes.txt"
+    }
+  ],
+  "postconditions": [
+    {
+      "type": "file.exists",
+      "path": "~/Desktop/Documents/notes.txt"
+    },
+    {
+      "type": "file.absent",
+      "path": "~/Desktop/notes.txt"
+    }
+  ],
+  "deadlineMs": 5000,
+  "idempotencyKey": "s-01:a2"
+}
