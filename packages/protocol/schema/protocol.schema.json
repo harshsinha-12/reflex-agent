@@ -1,0 +1,1276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Action": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capability": {
+          "type": "string",
+          "minLength": 1
+        },
+        "args": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dependsOn": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "preconditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Predicate"
+          }
+        },
+        "postconditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Predicate"
+          }
+        },
+        "deadlineMs": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "sessionId",
+        "observationId",
+        "capability",
+        "args",
+        "resources",
+        "dependsOn",
+        "preconditions",
+        "postconditions",
+        "deadlineMs"
+      ],
+      "additionalProperties": false
+    },
+    "Predicate": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/FileExists"
+        },
+        {
+          "$ref": "#/$defs/FileAbsent"
+        },
+        {
+          "$ref": "#/$defs/AppRunning"
+        },
+        {
+          "$ref": "#/$defs/AppFrontmost"
+        },
+        {
+          "$ref": "#/$defs/ElementExists"
+        },
+        {
+          "$ref": "#/$defs/ElementValue"
+        }
+      ]
+    },
+    "FileExists": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "file.exists"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "type",
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "FileAbsent": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "file.absent"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "type",
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "AppRunning": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "app.running"
+        },
+        "bundleId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "type",
+        "bundleId"
+      ],
+      "additionalProperties": false
+    },
+    "AppFrontmost": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "app.frontmost"
+        },
+        "bundleId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "type",
+        "bundleId"
+      ],
+      "additionalProperties": false
+    },
+    "ElementExists": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "element.exists"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "role",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "ElementValue": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "element.value"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "role",
+        "label",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "Observation": {
+      "type": "object",
+      "properties": {
+        "observationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "monotonicMs": {
+          "type": "number",
+          "minimum": 0
+        },
+        "source": {
+          "$ref": "#/$defs/ObservationSource"
+        },
+        "app": {
+          "$ref": "#/$defs/AppRef"
+        },
+        "window": {
+          "$ref": "#/$defs/WindowRef"
+        },
+        "display": {
+          "$ref": "#/$defs/DisplayRef"
+        },
+        "data": {}
+      },
+      "required": [
+        "observationId",
+        "sessionId",
+        "monotonicMs",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "ObservationSource": {
+      "type": "string",
+      "enum": [
+        "accessibility",
+        "screen",
+        "ocr",
+        "files",
+        "browser",
+        "workspace"
+      ]
+    },
+    "AppRef": {
+      "type": "object",
+      "properties": {
+        "bundleId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "pid": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "bundleId",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "WindowRef": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "DisplayRef": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "frame": {
+          "$ref": "#/$defs/Rect"
+        }
+      },
+      "required": [
+        "id",
+        "scale",
+        "frame"
+      ],
+      "additionalProperties": false
+    },
+    "Rect": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    },
+    "ToolDescriptor": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "risk": {
+          "$ref": "#/$defs/RiskLevel"
+        }
+      },
+      "required": [
+        "name",
+        "risk"
+      ],
+      "additionalProperties": false
+    },
+    "RiskLevel": {
+      "type": "string",
+      "enum": [
+        "read",
+        "change",
+        "always_asks",
+        "off_by_default",
+        "never"
+      ]
+    },
+    "IPCMessage": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/HostHello"
+        },
+        {
+          "$ref": "#/$defs/RuntimeHello"
+        },
+        {
+          "$ref": "#/$defs/HealthPing"
+        },
+        {
+          "$ref": "#/$defs/HealthPong"
+        },
+        {
+          "$ref": "#/$defs/Shutdown"
+        },
+        {
+          "$ref": "#/$defs/ToolCall"
+        },
+        {
+          "$ref": "#/$defs/ToolResult"
+        },
+        {
+          "$ref": "#/$defs/ObservationEvent"
+        },
+        {
+          "$ref": "#/$defs/ApprovalRequest"
+        },
+        {
+          "$ref": "#/$defs/ApprovalDecision"
+        },
+        {
+          "$ref": "#/$defs/TaskStop"
+        },
+        {
+          "$ref": "#/$defs/UserText"
+        },
+        {
+          "$ref": "#/$defs/Question"
+        },
+        {
+          "$ref": "#/$defs/QuestionAnswer"
+        },
+        {
+          "$ref": "#/$defs/ActivityChanged"
+        },
+        {
+          "$ref": "#/$defs/TaskReport"
+        },
+        {
+          "$ref": "#/$defs/SecretSet"
+        },
+        {
+          "$ref": "#/$defs/SecretClear"
+        },
+        {
+          "$ref": "#/$defs/RealtimeRequest"
+        },
+        {
+          "$ref": "#/$defs/RealtimeToken"
+        },
+        {
+          "$ref": "#/$defs/VoiceCall"
+        },
+        {
+          "$ref": "#/$defs/VoiceResult"
+        },
+        {
+          "$ref": "#/$defs/ErrorMessage"
+        }
+      ]
+    },
+    "HostHello": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "host.hello"
+        },
+        "appVersion": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "type",
+        "appVersion"
+      ],
+      "additionalProperties": false
+    },
+    "RuntimeHello": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "runtime.hello"
+        },
+        "replyTo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "runtimeVersion": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "type",
+        "replyTo",
+        "runtimeVersion"
+      ],
+      "additionalProperties": false
+    },
+    "HealthPing": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "health.ping"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "HealthPong": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "health.pong"
+        },
+        "replyTo": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "type",
+        "replyTo"
+      ],
+      "additionalProperties": false
+    },
+    "Shutdown": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "shutdown"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "ToolCall": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "tool.call"
+        },
+        "action": {
+          "$ref": "#/$defs/Action"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "type",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "ToolResult": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "tool.result"
+        },
+        "replyTo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcome": {
+          "$ref": "#/$defs/Outcome"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "type",
+        "replyTo",
+        "outcome"
+      ],
+      "additionalProperties": false
+    },
+    "Outcome": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "$ref": "#/$defs/OutcomeStatus"
+        },
+        "observationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {},
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "actionId",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "OutcomeStatus": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "failed",
+        "cancelled",
+        "unknown"
+      ]
+    },
+    "ObservationEvent": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "observation.event"
+        },
+        "observation": {
+          "$ref": "#/$defs/Observation"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "type",
+        "observation"
+      ],
+      "additionalProperties": false
+    },
+    "ApprovalRequest": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "approval.request"
+        },
+        "approvalId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actionIds": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "risk": {
+          "$ref": "#/$defs/RiskLevel"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "type",
+        "approvalId",
+        "actionIds",
+        "title",
+        "items",
+        "risk"
+      ],
+      "additionalProperties": false
+    },
+    "ApprovalDecision": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "approval.decision"
+        },
+        "approvalId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "approve",
+            "deny"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "click",
+            "key"
+          ]
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "type",
+        "approvalId",
+        "decision",
+        "method"
+      ],
+      "additionalProperties": false
+    },
+    "TaskStop": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "task.stop"
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "hotkey",
+            "button",
+            "voice"
+          ]
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "type",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "UserText": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "user.text"
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "type",
+        "sessionId",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "Question": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "question.ask"
+        },
+        "questionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "type",
+        "questionId",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "QuestionAnswer": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "question.answer"
+        },
+        "questionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "answer": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "type",
+        "questionId",
+        "answer"
+      ],
+      "additionalProperties": false
+    },
+    "ActivityChanged": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "activity.changed"
+        },
+        "state": {
+          "$ref": "#/$defs/ActivityState"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "type",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "ActivityState": {
+      "type": "string",
+      "enum": [
+        "idle",
+        "listening",
+        "working",
+        "waiting_approval"
+      ]
+    },
+    "TaskReport": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "task.report"
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcomes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Outcome"
+          }
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "type",
+        "sessionId",
+        "outcomes",
+        "summary"
+      ],
+      "additionalProperties": false
+    },
+    "SecretSet": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "secret.set"
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "sensitive": true
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "type",
+        "provider",
+        "key"
+      ],
+      "additionalProperties": false
+    },
+    "SecretClear": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "secret.clear"
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "type",
+        "provider"
+      ],
+      "additionalProperties": false
+    },
+    "RealtimeRequest": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "realtime.request"
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "type",
+        "sessionId"
+      ],
+      "additionalProperties": false
+    },
+    "RealtimeToken": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "realtime.token"
+        },
+        "replyTo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "token": {
+          "type": "string",
+          "minLength": 1,
+          "sensitive": true
+        },
+        "expiresAt": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "type",
+        "replyTo",
+        "token",
+        "expiresAt"
+      ],
+      "additionalProperties": false
+    },
+    "VoiceCall": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "voice.call"
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool": {
+          "$ref": "#/$defs/VoiceTool"
+        },
+        "args": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "type",
+        "sessionId",
+        "tool",
+        "args",
+        "idempotencyKey"
+      ],
+      "additionalProperties": false
+    },
+    "VoiceTool": {
+      "type": "string",
+      "enum": [
+        "run_task",
+        "stop_task",
+        "answer_question",
+        "get_status"
+      ]
+    },
+    "VoiceResult": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "voice.result"
+        },
+        "replyTo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "type",
+        "replyTo",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "ErrorMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "error"
+        },
+        "replyTo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "type",
+        "code",
+        "message"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
