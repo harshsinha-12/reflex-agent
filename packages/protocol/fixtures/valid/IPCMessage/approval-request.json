@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "id": "m1",
+  "type": "approval.request",
+  "approvalId": "p1",
+  "actionIds": ["a2"],
+  "title": "Move 3 files to the Trash",
+  "items": ["shot-1.png", "shot-2.png", "shot-3.png"],
+  "risk": "always_asks"
+}

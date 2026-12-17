@@ -1,0 +1,7 @@
+{
+  "v": 1,
+  "id": "m1",
+  "type": "task.stop",
+  "sessionId": "s-01",
+  "source": "hotkey"
+}

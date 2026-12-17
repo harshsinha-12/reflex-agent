@@ -30,3 +30,11 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
+
+  swift:
+    name: Swift protocol types
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift test --package-path packages/protocol/swift

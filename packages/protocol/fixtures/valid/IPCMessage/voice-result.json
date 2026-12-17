@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "id": "m1",
+  "type": "voice.result",
+  "replyTo": "m1",
+  "result": {
+    "accepted": true
+  }
+}

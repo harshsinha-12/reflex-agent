@@ -1,0 +1,6 @@
+{
+  "v": 1,
+  "id": "m1",
+  "type": "health.pong",
+  "replyTo": "m1"
+}

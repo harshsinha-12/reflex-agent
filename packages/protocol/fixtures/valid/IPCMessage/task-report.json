@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "m1",
+  "type": "task.report",
+  "sessionId": "s-01",
+  "outcomes": [
+    {
+      "actionId": "a2",
+      "status": "verified",
+      "observationId": "o-113",
+      "evidence": {
+        "exists": true,
+        "bytes": 120
+      }
+    }
+  ],
+  "summary": "Moved one file."
+}
