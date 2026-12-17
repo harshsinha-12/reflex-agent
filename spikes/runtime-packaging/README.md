@@ -1,6 +1,6 @@
 # S0.5 runtime packaging spike
 
-Run `./spikes/runtime-packaging/measure.sh` from the repo root on arm64 macOS with the Command Line Tools, Node and npm. The script downloads pinned Bun 1.4.5 and postject 1.0.0-alpha.6 to a temporary directory, verifies the official Node 22.23.2 archive with SHA-256, and cleans up the directory and fixture server on exit. It needs internet access for those downloads and permission to bind local Unix and TCP sockets. It uses no provider credentials.
+Run `./spikes/runtime-packaging/measure.sh` (and `jit-check.sh`) from the repo root on arm64 macOS with the Command Line Tools, Node and npm. The script downloads pinned Bun 1.4.5 and postject 1.0.0-alpha.6 to a temporary directory, verifies the official Node 22.23.2 archive with SHA-256, and cleans up the directory and fixture server on exit. It needs internet access for those downloads and permission to bind local Unix and TCP sockets. It uses no provider credentials.
 
 ## Measured results
 
@@ -54,10 +54,22 @@ Post-load RSS ranges were 71.91-76.25 MiB for Bun, 81.91-82.94 MiB for Node SEA 
 | Node SEA       | Pass                                   | Pass                               | Pass                   | Pass                                                                 | Exits before listening. Direct probe traps. | Ping, echoes and all probes pass    |
 | JavaScriptCore | `fetch` and `ReadableStream` undefined | `AbortController` undefined        | `setTimeout` undefined | No SQLite binding installed. `sqlite3` and `openDatabase` undefined. | Ping, echoes and context probe pass         | Ping, echoes and context probe pass |
 
-All three artifacts ran after ordinary ad-hoc signing. Both Bun and the JavaScriptCore host also ran under Hardened Runtime without entitlements for this workload. Node needed `com.apple.security.cs.allow-jit` for the tested binary and default flags. Node also emitted an experimental SQLite warning during the runs. The probes did not identify which JIT tiers were active or compare hardened performance.
+All three artifacts ran after ordinary ad-hoc signing. Node needed `com.apple.security.cs.allow-jit` under Hardened Runtime for the tested binary and default flags. Bun and the JavaScriptCore host passed their probes without it, but passing is not the same as running at full speed (see below). Node also emitted an experimental SQLite warning during the runs.
+
+### Bun needs `allow-jit` too
+
+Run `./spikes/runtime-packaging/jit-check.sh`. It compiles a CPU-bound loop with Bun 1.4.5 and times it under each signature. Three rounds on the same machine:
+
+| Signature                         | Numeric loop (ms) | Object and string loop (ms) |
+| --------------------------------- | ----------------: | --------------------------: |
+| Ad-hoc                            |             46-52 |                         4-5 |
+| Hardened Runtime, no entitlements |         2408-2487 |                          22 |
+| Hardened Runtime, `allow-jit`     |             46-73 |                         4-5 |
+
+Without the entitlement the binary runs without error and roughly 50 times slower on the numeric loop, which is what a disabled JIT looks like. A release build must include `allow-jit`. The timing table above was measured with ad-hoc signing and no Hardened Runtime, so it matches the `allow-jit` configuration, not the one without entitlements. JavaScriptCore inside the Swift host was not timed this way.
 
 ## Limitations and recommendation
 
 There was no complete menu bar app, app-bundle signing, Developer ID certificate, notarization, Gatekeeper distribution test or deployment to an older macOS version. Loopback HTTPS exercises streaming and cancellation without checking live providers or provider SDKs. The synthetic echo workload does not represent a full agent, concurrent traffic, sustained RSS, or production socket authentication and framing limits.
 
-Use the Bun helper for the first Swift host. It preserved the process boundary and passed the tested gateway and storage capabilities with the smaller helper and lower idle RSS of the two subprocess options. JavaScriptCore would require Swift bindings for the missing APIs and a different isolation model. Revisit Bun if a production gateway dependency, representative agent workloads, or release signing and deployment requirements change the tradeoff. See [proposed decision 0007](../../docs/decisions/0007-runtime-packaging.md).
+Use the Bun helper for the first Swift host, signed with `allow-jit`. It preserved the process boundary and passed the tested gateway and storage capabilities with the smaller helper and lower idle RSS of the two subprocess options. JavaScriptCore would require Swift bindings for the missing APIs and a different isolation model. Revisit Bun if a production gateway dependency, representative agent workloads, or release signing and deployment requirements change the tradeoff. See [proposed decision 0007](../../docs/decisions/0007-runtime-packaging.md).
