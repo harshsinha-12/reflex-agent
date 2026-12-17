@@ -10,3 +10,4 @@ One short record per decision: date, context, decision and consequences. Records
 | [0004](0004-no-agent-can-approve.md)                | No agent can approve                       |
 | [0005](0005-code-delegate-uses-your-codex-login.md) | The code delegate uses your Codex login    |
 | [0006](0006-spend-caps-on-by-default.md)            | Spend caps are on by default               |
+| [0007](0007-runtime-packaging.md)                   | TypeScript runtime packaging               |

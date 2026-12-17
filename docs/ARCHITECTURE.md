@@ -104,7 +104,6 @@ Settled decisions are recorded in [decisions](decisions/README.md).
 
 - Swift-only versus Swift + TypeScript after measuring IPC overhead.
 - Local model footprint on actual Apple Silicon hardware, if an on-device model is adopted.
-- How the TypeScript runtime ships inside the Swift app: a bundled Node or Bun binary, or JavaScriptCore.
 - Browser CDP attachment versus dedicated extension/profile.
 - Minimum supported macOS version, licensing, signing and packaging.
 - Exact policy UI and benchmark hardware; no results until implemented.
