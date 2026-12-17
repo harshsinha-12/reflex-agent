@@ -48,7 +48,7 @@ Set up the repo and make the decisions every later step depends on.
 
 - [x] **S0.1 Docs PR.** Land the docs from the agent architecture plan: `AGENTS-AND-MODELS.md`, `GATEWAY.md`, `TOOLS.md`, `docs/decisions/`, the edits to existing docs and the prototype copy change.
 - [x] **S0.2 Monorepo.** npm workspaces at the root, holding `apps/web` and the new packages. Shared `tsconfig`, Vitest, ESLint. Move `apps/web` into the workspace without changing its behaviour.
-- [ ] **S0.3 CI.** GitHub Actions: typecheck, tests and the web build on Linux. A macOS runner builds the Swift app once it exists.
+- [x] **S0.3 CI.** GitHub Actions: typecheck, tests and the web build on Linux. A macOS runner builds the Swift app once it exists.
 - [ ] **S0.4 `packages/protocol`.** Action, Outcome, Observation, Predicate, tool descriptors, risk levels and every IPC message, written as zod schemas. Export JSON Schema so Swift can generate matching `Codable` types. Golden fixture files that both sides must parse.
 - [ ] **S0.5 Spike: how the runtime ships.** Build the same small runtime three ways: a `bun build --compile` binary, a Node single executable, and JavaScriptCore inside the app. Measure binary size, cold start, memory and IPC round trip on one Apple Silicon Mac. Record the choice as a decision record.
 - [ ] **S0.6 Spike: cloud stack.** Pick the host, the database and the email sender for `apps/cloud`. The default is a TypeScript HTTP service (Hono) with Postgres. Record the choice as a decision record.
