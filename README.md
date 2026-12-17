@@ -74,7 +74,7 @@ A successfully completed task can become a parameterized skill. On subsequent re
 | Native host          | SwiftUI / AppKit, ScreenCaptureKit, AVAudioEngine              |
 | Desktop tools        | AXUIElement, CGEvent, Apple Vision, NSWorkspace                |
 | Browser              | Playwright / CDP, opt-in browser profile                       |
-| Runtime              | TypeScript, Bun or Node, typed IPC                             |
+| Runtime              | TypeScript on Bun, typed IPC                                   |
 | Voice / intelligence | OpenAI Realtime and text models first, through our own gateway |
 | Local inference      | Not in v1; MLX and on-device speech recognition are parked     |
 | Memory               | SQLite / FTS5; Keychain for secrets                            |

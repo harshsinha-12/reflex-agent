@@ -96,13 +96,14 @@ Persist successful traces as candidate skills with explicit input schema, capabi
 
 ## 11. Runtime and observability
 
+Reflex is a Swift host plus a TypeScript runtime, not Swift only. The runtime ships as a Bun helper in its own process, connected over a Unix socket ([decision 0007](decisions/0007-runtime-packaging.md)). In the [packaging spike](../spikes/runtime-packaging/README.md), Bun's median ping round trip was about 0.01 ms and a 100 KiB echo about 0.22 ms, both with synthetic load. Larger payloads such as screenshots are not measured yet, so measure them when the socket is built (step S1.4).
+
 Use structured cancellation, bounded queues and backpressure. Give cancellation and safety events priority over screenshots. Instrument observation age, voice endpointing, routing, model latency, tool dispatch, app settle, verification, retry, token cost and task outcome. Use monotonic clocks for local spans. Record versions and fixture IDs for repeatability.
 
 ## 12. Open decisions
 
 Settled decisions are recorded in [decisions](decisions/README.md).
 
-- Swift-only versus Swift + TypeScript after measuring IPC overhead.
 - Local model footprint on actual Apple Silicon hardware, if an on-device model is adopted.
 - Browser CDP attachment versus dedicated extension/profile.
 - Minimum supported macOS version, licensing, signing and packaging.
