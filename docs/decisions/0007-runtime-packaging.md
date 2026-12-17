@@ -1,6 +1,6 @@
 # 0007. TypeScript runtime packaging
 
-**Date:** 2026-12-17. **Status:** Proposed.
+**Date:** 2026-12-17. **Status:** Accepted.
 
 ## Context
 
